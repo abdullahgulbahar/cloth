@@ -9,8 +9,10 @@ import { buildReportTable } from "@/lib/report-export";
 import { parseReportParams, toReportFilters, REPORT_TYPES } from "@/lib/report-params";
 import { getTranslator } from "@/lib/i18n/dictionaries";
 import { getRequestLocale } from "@/lib/i18n/request";
+import { formatDate } from "@/lib/i18n/format";
 import { Card } from "../../_components/ui";
 import { PrintButton } from "../../_components/print-button";
+import { PrintHeader } from "../../_components/print-header";
 import { ReportTypeNav } from "../_components/report-type-nav";
 
 interface ReportsPageProps {
@@ -111,7 +113,7 @@ export default async function ReportsPage({ params, searchParams }: ReportsPageP
         <p className="mt-1 text-sm text-zinc-500">{t("reports.subtitle")}</p>
       </div>
 
-      <Card>
+      <Card className="print:hidden">
         <ReportTypeNav slug={slug} current={type} />
 
         {/* Filters: date range, currency, buyer, supplier, cloth, transaction type */}
@@ -179,15 +181,20 @@ export default async function ReportsPage({ params, searchParams }: ReportsPageP
           </button>
         </form>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          <PrintButton label={t("common.print")} />
-          <a href={`${exportBase}&format=xlsx`} className="inline-flex h-10 items-center rounded-md border border-zinc-300 px-4 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">
-            {t("reports.downloadXlsx")}
-          </a>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {table ? (
+            <PrintButton targetId="report-document" label={t("reports.downloadPdf")} />
+          ) : null}
           <a href={`${exportBase}&format=csv`} className="inline-flex h-10 items-center rounded-md border border-zinc-300 px-4 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">
             {t("reports.downloadCsv")}
           </a>
+          <a href={`${exportBase}&format=xlsx`} className="inline-flex h-10 items-center rounded-md border border-zinc-300 px-4 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">
+            {t("reports.downloadXlsx")}
+          </a>
         </div>
+        {table ? (
+          <p className="mt-2 text-xs text-zinc-500">{t("reports.printHint")}</p>
+        ) : null}
       </Card>
 
       {errors ? (
@@ -197,8 +204,15 @@ export default async function ReportsPage({ params, searchParams }: ReportsPageP
       ) : null}
 
       {table ? (
-        <Card className="overflow-x-auto p-0">
-          <div className="border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+        <Card className="overflow-x-auto p-0 print:border-0 print:shadow-none">
+          <div id="report-document" data-print-root="">
+            <PrintHeader
+              shopName={shop.name}
+              title={table.title}
+              meta={table.meta}
+              footer={`${t("common.printedAt")}: ${formatDate(new Date(), locale)}`}
+            />
+          <div className="border-b border-zinc-200 px-4 py-3 print:hidden dark:border-zinc-800">
             <h2 className="text-sm font-semibold">{table.title}</h2>
             {table.meta.length > 0 ? (
               <p className="mt-1 text-xs text-zinc-500" dir="ltr">
@@ -262,6 +276,7 @@ export default async function ReportsPage({ params, searchParams }: ReportsPageP
               </div>
             </div>
           ))}
+          </div>
         </Card>
       ) : null}
     </div>

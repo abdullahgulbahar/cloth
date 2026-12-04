@@ -19,6 +19,8 @@ import { getTranslator } from "@/lib/i18n/dictionaries";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { createLedgerEntryAction, updateBuyerAction } from "@/app/actions/buyer.actions";
 import { Card, StatusBadge } from "../../../_components/ui";
+import { PrintButton } from "../../../_components/print-button";
+import { PrintHeader } from "../../../_components/print-header";
 import { EntityForm } from "../../_components/entity-form";
 import { TransactionForm } from "../../_components/transaction-form";
 
@@ -228,10 +230,19 @@ export default async function BuyerDetailPage({
       </Card>
 
       {movements.length > 0 ? (
-        <Card>
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-zinc-500">
-            {t("inventory.movementsToBuyer")}
-          </h2>
+        <Card className="print:border-0 print:shadow-none">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 print:hidden">
+              {t("inventory.movementsToBuyer")}
+            </h2>
+            <PrintButton targetId="buyer-movements-print" label={t("common.printPdf")} />
+          </div>
+          <div id="buyer-movements-print" data-print-root="">
+          <PrintHeader
+            shopName={shop.name}
+            title={`${buyer.name} — ${t("inventory.movementsToBuyer")}`}
+            footer={`${t("common.printedAt")}: ${formatDate(new Date(), locale)}`}
+          />
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-start text-sm">
               <thead>
@@ -272,6 +283,7 @@ export default async function BuyerDetailPage({
                 ))}
               </tbody>
             </table>
+          </div>
           </div>
         </Card>
       ) : null}

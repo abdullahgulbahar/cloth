@@ -16,6 +16,8 @@ import { getTranslator } from "@/lib/i18n/dictionaries";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { updateClothAction } from "@/app/actions/inventory.actions";
 import { Card } from "../../../_components/ui";
+import { PrintButton } from "../../../_components/print-button";
+import { PrintHeader } from "../../../_components/print-header";
 import { ClothForm } from "../../_components/cloth-form";
 import { InventoryTransactionForm } from "../../_components/inventory-transaction-form";
 
@@ -137,67 +139,78 @@ export default async function ClothDetailPage({
         />
       </Card>
 
-      <Card>
-        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-zinc-500">
-          {t("inventory.history")}
-        </h2>
-        {movements.length === 0 ? (
-          <p className="text-center text-zinc-500">{t("inventory.noMovements")}</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-start text-sm">
-              <thead>
-                <tr className="border-b border-zinc-200 text-xs uppercase tracking-wide text-zinc-500 dark:border-zinc-800">
-                  <th className="px-4 py-3 text-start font-medium">{t("buyers.fields.date")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("inventory.fields.direction")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("inventory.fields.quantity")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("inventory.fields.pricePerMeter")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("inventory.fields.value")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("inventory.fields.source")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("partners.fields.note")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {movements.map((movement) => (
-                  <tr
-                    key={String(movement._id)}
-                    className="border-b border-zinc-100 last:border-0 dark:border-zinc-800/60"
-                  >
-                    <td className="px-4 py-3">{formatDate(movement.occurredAt, locale)}</td>
-                    <td className="px-4 py-3">
-                      <span
-                        className={
-                          movement.direction === "in"
-                            ? "font-medium text-emerald-600 dark:text-emerald-400"
-                            : "font-medium text-amber-600 dark:text-amber-400"
-                        }
-                      >
-                        {movement.direction === "in" ? t("inventory.directionIn") : t("inventory.directionOut")}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3" dir="ltr">
-                      {formatQuantity(
-                        movement.quantityMm,
-                        movement.unit === "yard" ? "yard" : "meter",
-                        t(movement.unit === "yard" ? "units.yd" : "units.m"),
-                      )}
-                    </td>
-                    <td className="px-4 py-3" dir="ltr">
-                      {movement.unit === "yard"
-                        ? formatMinorAmount(pricePerYardMinor(movement.pricePerMeterMinor), movement.currency)
-                        : formatMinorAmount(movement.pricePerMeterMinor, movement.currency)}
-                    </td>
-                    <td className="px-4 py-3 font-medium" dir="ltr">
-                      {formatMinorAmount(movement.totalValueMinor, movement.currency)}
-                    </td>
-                    <td className="px-4 py-3 text-zinc-500">{t(`inventory.sources.${movement.sourceType}`)}</td>
-                    <td className="px-4 py-3 text-zinc-500">{movement.note || "—"}</td>
+      <Card className="print:border-0 print:shadow-none">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 print:hidden">
+            {t("inventory.history")}
+          </h2>
+          <PrintButton targetId="inventory-history" label={t("common.printPdf")} />
+        </div>
+        <div id="inventory-history" data-print-root="">
+          <PrintHeader
+            shopName={shop.name}
+            title={`${cloth.name} — ${t("inventory.history")}`}
+            meta={cloth.code ? [[t("inventory.fields.code"), cloth.code]] : []}
+            footer={`${t("common.printedAt")}: ${formatDate(new Date(), locale)}`}
+          />
+          {movements.length === 0 ? (
+            <p className="py-6 text-center text-zinc-500">{t("inventory.noMovements")}</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[820px] text-start text-sm">
+                <thead>
+                  <tr className="border-b border-zinc-200 text-xs uppercase tracking-wide text-zinc-500 dark:border-zinc-800">
+                    <th className="px-4 py-3 text-start font-medium">{t("buyers.fields.date")}</th>
+                    <th className="px-4 py-3 text-start font-medium">{t("inventory.fields.direction")}</th>
+                    <th className="px-4 py-3 text-start font-medium">{t("inventory.fields.quantity")}</th>
+                    <th className="px-4 py-3 text-start font-medium">{t("inventory.fields.pricePerMeter")}</th>
+                    <th className="px-4 py-3 text-start font-medium">{t("inventory.fields.value")}</th>
+                    <th className="px-4 py-3 text-start font-medium">{t("inventory.fields.source")}</th>
+                    <th className="px-4 py-3 text-start font-medium">{t("partners.fields.note")}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                </thead>
+                <tbody>
+                  {movements.map((movement) => (
+                    <tr
+                      key={String(movement._id)}
+                      className="border-b border-zinc-100 last:border-0 dark:border-zinc-800/60"
+                    >
+                      <td className="px-4 py-3">{formatDate(movement.occurredAt, locale)}</td>
+                      <td className="px-4 py-3">
+                        <span
+                          className={
+                            movement.direction === "in"
+                              ? "font-medium text-emerald-600 dark:text-emerald-400"
+                              : "font-medium text-amber-600 dark:text-amber-400"
+                          }
+                        >
+                          {movement.direction === "in" ? t("inventory.directionIn") : t("inventory.directionOut")}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3" dir="ltr">
+                        {formatQuantity(
+                          movement.quantityMm,
+                          movement.unit === "yard" ? "yard" : "meter",
+                          t(movement.unit === "yard" ? "units.yd" : "units.m"),
+                        )}
+                      </td>
+                      <td className="px-4 py-3" dir="ltr">
+                        {movement.unit === "yard"
+                          ? formatMinorAmount(pricePerYardMinor(movement.pricePerMeterMinor), movement.currency)
+                          : formatMinorAmount(movement.pricePerMeterMinor, movement.currency)}
+                      </td>
+                      <td className="px-4 py-3 font-medium" dir="ltr">
+                        {formatMinorAmount(movement.totalValueMinor, movement.currency)}
+                      </td>
+                      <td className="px-4 py-3 text-zinc-500">{t(`inventory.sources.${movement.sourceType}`)}</td>
+                      <td className="px-4 py-3 text-zinc-500">{movement.note || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
       </Card>
 
       <Card>

@@ -60,6 +60,12 @@ button {
 
 /* Printing: hide app chrome and any section excluded by PrintButton. */
 @media print {
+  /* A4 with sane margins so "Save as PDF" produces a usable document. */
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
   header,
   nav,
   .no-print,
@@ -72,6 +78,18 @@ button {
     color: #000;
   }
 
+  /* Force ink-friendly output in dark mode too: browsers drop screen
+     backgrounds when printing, which would otherwise leave light text on
+     white paper (invisible in a saved PDF). */
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
   main {
     max-width: none !important;
     padding: 0 !important;
@@ -81,5 +99,41 @@ button {
     border: 0 !important;
     box-shadow: none !important;
     padding: 0 !important;
+  }
+
+  /* Tables: full width, no horizontal clipping, repeating headers and no
+     rows split across pages. */
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  table {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid #d4d4d8 !important;
+    padding: 4px 6px !important;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
   }
 }

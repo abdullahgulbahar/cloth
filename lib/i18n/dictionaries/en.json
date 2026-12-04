@@ -20,7 +20,9 @@
     "logout": "Log out",
     "error": "Something went wrong. Please try again.",
     "required": "This field is required.",
-    "print": "Print"
+    "print": "Print",
+    "printPdf": "Print / PDF",
+    "printedAt": "Printed on"
   },
   "login": {
     "title": "Sign in",
@@ -67,8 +69,10 @@
   },
   "reports": {
     "title": "Reports",
-    "subtitle": "Filter, view and download business reports (Excel / CSV).",
+    "subtitle": "Filter, view, print and download business reports (PDF / CSV / Excel).",
     "downloadCsv": "Download CSV",
+    "downloadPdf": "Print / Save as PDF",
+    "printHint": "In the print dialog choose “Save as PDF” to download the report as a PDF.",
     "empty": "No data for the selected filters.",
     "downloadXlsx": "Download Excel (XLSX)",
     "applyFilters": "Apply filters",

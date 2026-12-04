@@ -4,11 +4,13 @@ import { USER_ROLE } from "@/lib/constants";
 import { getAuthContext } from "@/lib/auth";
 import { getShopBySlug } from "@/lib/services/tenant.service";
 import { getInventorySummary } from "@/lib/services/inventory.service";
-import { formatMinorAmount } from "@/lib/i18n/format";
+import { formatDate, formatMinorAmount } from "@/lib/i18n/format";
 import { formatQuantity, pricePerYardMinor } from "@/lib/measure";
 import { getTranslator } from "@/lib/i18n/dictionaries";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { Card } from "../../_components/ui";
+import { PrintButton } from "../../_components/print-button";
+import { PrintHeader } from "../../_components/print-header";
 
 export default async function InventoryPage({
   params,
@@ -39,7 +41,8 @@ export default async function InventoryPage({
           <h1 className="text-2xl font-semibold tracking-tight">{t("inventory.title")}</h1>
           <p className="mt-1 text-sm text-zinc-500">{t("inventory.subtitle")}</p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <PrintButton targetId="inventory-print" label={t("common.printPdf")} />
           <Link
             href={`/${slug}/inventory/new`}
             className="inline-flex h-10 items-center rounded-md border border-zinc-300 px-4 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
@@ -94,7 +97,13 @@ export default async function InventoryPage({
           <p className="text-center text-zinc-500">{t("inventory.empty")}</p>
         </Card>
       ) : (
-        <Card className="overflow-x-auto p-0">
+        <Card className="overflow-x-auto p-0 print:border-0 print:shadow-none">
+          <div id="inventory-print" data-print-root="">
+          <PrintHeader
+            shopName={shop.name}
+            title={t("inventory.title")}
+            footer={`${t("common.printedAt")}: ${formatDate(new Date(), locale)}`}
+          />
           <table className="w-full min-w-[820px] text-start text-sm">
             <thead>
               <tr className="border-b border-zinc-200 text-xs uppercase tracking-wide text-zinc-500 dark:border-zinc-800">
@@ -137,6 +146,7 @@ export default async function InventoryPage({
               ))}
             </tbody>
           </table>
+          </div>
         </Card>
       )}
     </div>

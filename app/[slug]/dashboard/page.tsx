@@ -14,11 +14,13 @@ import {
 } from "@/lib/services/supplier.service";
 import { getInventorySummary } from "@/lib/services/inventory.service";
 import { getTellerBalance } from "@/lib/services/teller.service";
-import { formatMinorAmount } from "@/lib/i18n/format";
+import { formatDate, formatMinorAmount } from "@/lib/i18n/format";
 import { formatQuantity } from "@/lib/measure";
 import { getTranslator } from "@/lib/i18n/dictionaries";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { Card } from "../../_components/ui";
+import { PrintButton } from "../../_components/print-button";
+import { PrintHeader } from "../../_components/print-header";
 
 function MoneyPair({
   afn,
@@ -115,15 +117,24 @@ export default async function TenantDashboardPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          {t("dashboard.welcome")}, {ctx.user.name}
-        </h1>
-        <p className="mt-1 text-sm text-zinc-500">{t("dashboard.merchantTitle")}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {t("dashboard.welcome")}, {ctx.user.name}
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500">{t("dashboard.merchantTitle")}</p>
+        </div>
+        <PrintButton label={t("common.printPdf")} />
       </div>
 
+      <PrintHeader
+        shopName={shop.name}
+        title={t("dashboard.merchantTitle")}
+        footer={`${t("common.printedAt")}: ${formatDate(new Date(), locale)}`}
+      />
+
       {/* Quick actions */}
-      <Card>
+      <Card className="print:hidden">
         <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500">
           {t("dashboard.quickActions")}
         </h2>

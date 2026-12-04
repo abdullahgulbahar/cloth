@@ -10,6 +10,8 @@ import { getTranslator } from "@/lib/i18n/dictionaries";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { createExpenseAction } from "@/app/actions/expense.actions";
 import { Card } from "../../_components/ui";
+import { PrintButton } from "../../_components/print-button";
+import { PrintHeader } from "../../_components/print-header";
 import { ExpenseForm } from "../_components/expense-form";
 import { ModuleRowDelete } from "../_components/module-row-delete";
 
@@ -47,12 +49,15 @@ export default async function ExpensesPage({
           <h1 className="text-2xl font-semibold tracking-tight">{t("expenses.title")}</h1>
           <p className="mt-1 text-sm text-zinc-500">{t("expenses.subtitle")}</p>
         </div>
-        <Link
-          href={`/${slug}/employees`}
-          className="inline-flex h-10 items-center rounded-md border border-zinc-300 px-4 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
-        >
-          {t("employees.title")}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <PrintButton targetId="expenses-history" label={t("common.printPdf")} />
+          <Link
+            href={`/${slug}/employees`}
+            className="inline-flex h-10 items-center rounded-md border border-zinc-300 px-4 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+          >
+            {t("employees.title")}
+          </Link>
+        </div>
       </div>
 
       <Card>
@@ -93,10 +98,16 @@ export default async function ExpensesPage({
         />
       </Card>
 
-      <Card className="overflow-x-auto p-0">
-        <h2 className="border-b border-zinc-200 px-4 py-3 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:border-zinc-800">
+      <Card className="overflow-x-auto p-0 print:border-0 print:shadow-none">
+        <h2 className="border-b border-zinc-200 px-4 py-3 text-sm font-semibold uppercase tracking-wide text-zinc-500 print:hidden dark:border-zinc-800">
           {t("expenses.history")}
         </h2>
+        <div id="expenses-history" data-print-root="">
+        <PrintHeader
+          shopName={shop.name}
+          title={t("expenses.history")}
+          footer={`${t("common.printedAt")}: ${formatDate(new Date(), locale)}`}
+        />
         {expenses.length === 0 ? (
           <p className="px-4 py-6 text-center text-zinc-500">{t("expenses.empty")}</p>
         ) : (
@@ -108,7 +119,7 @@ export default async function ExpensesPage({
                 <th className="px-4 py-3 text-start font-medium">{t("expenses.fields.name")}</th>
                 <th className="px-4 py-3 text-start font-medium">{t("forms.common.amount")}</th>
                 <th className="px-4 py-3 text-start font-medium">{t("forms.common.note")}</th>
-                <th className="px-4 py-3 text-start font-medium">{t("common.actions")}</th>
+                <th className="px-4 py-3 text-start font-medium print:hidden">{t("common.actions")}</th>
               </tr>
             </thead>
             <tbody>
@@ -124,7 +135,7 @@ export default async function ExpensesPage({
                     {formatMinorAmount(expense.amountMinor, expense.currency)}
                   </td>
                   <td className="px-4 py-3 text-zinc-500">{expense.note || "—"}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3 print:hidden">
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/${slug}/expenses/${String(expense._id)}`}
@@ -140,6 +151,7 @@ export default async function ExpensesPage({
             </tbody>
           </table>
         )}
+        </div>
       </Card>
     </div>
   );

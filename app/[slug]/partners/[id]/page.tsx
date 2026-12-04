@@ -9,6 +9,8 @@ import { getTranslator } from "@/lib/i18n/dictionaries";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { createInvestmentAction, updatePartnerAction } from "@/app/actions/partner.actions";
 import { Card } from "../../../_components/ui";
+import { PrintButton } from "../../../_components/print-button";
+import { PrintHeader } from "../../../_components/print-header";
 import { EntityForm } from "../../_components/entity-form";
 import { TransactionForm } from "../../_components/transaction-form";
 import { EntryRowActions } from "../../_components/entry-row-actions";
@@ -85,55 +87,69 @@ export default async function PartnerDetailPage({
         />
       </Card>
 
-      <Card>
+      <Card className="print:border-0 print:shadow-none">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 print:hidden">
             {t("partners.history")}
           </h2>
-          <div className="flex gap-4 text-sm" dir="ltr">
-            <span className="font-medium">{formatMinorAmount(totalsAFN, "AFN")}</span>
-            <span className="font-medium">{formatMinorAmount(totalsUSD, "USD")}</span>
+          <div className="flex items-center gap-4">
+            <div className="flex gap-4 text-sm print:hidden" dir="ltr">
+              <span className="font-medium">{formatMinorAmount(totalsAFN, "AFN")}</span>
+              <span className="font-medium">{formatMinorAmount(totalsUSD, "USD")}</span>
+            </div>
+            <PrintButton targetId="partner-history" label={t("common.printPdf")} />
           </div>
         </div>
 
-        {investments.length === 0 ? (
-          <p className="text-center text-zinc-500">{t("partners.noInvestments")}</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-start text-sm">
-              <thead>
-                <tr className="border-b border-zinc-200 text-xs uppercase tracking-wide text-zinc-500 dark:border-zinc-800">
-                  <th className="px-4 py-3 text-start font-medium">{t("partners.fields.date")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("partners.fields.amount")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("partners.fields.note")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("partners.recordedBy")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("common.actions")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {investments.map((investment) => (
-                  <tr
-                    key={String(investment._id)}
-                    className="border-b border-zinc-100 last:border-0 dark:border-zinc-800/60"
-                  >
-                    <td className="px-4 py-3">{formatDate(investment.investedAt, locale)}</td>
-                    <td className="px-4 py-3 font-medium" dir="ltr">
-                      {formatMinorAmount(investment.amountMinor, investment.currency)}
-                    </td>
-                    <td className="px-4 py-3 text-zinc-500">{investment.note || "—"}</td>
-                    {/* "Created by / created date" — recording audit info. */}
-                    <td className="px-4 py-3 text-zinc-500">
-                      {formatDate(investment.createdAt ?? investment.investedAt, locale)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <EntryRowActions kind="investment" entryId={String(investment._id)} />
-                    </td>
+        <div id="partner-history" data-print-root="">
+          <PrintHeader
+            shopName={shop.name}
+            title={`${partner.name} — ${t("partners.history")}`}
+            meta={[
+              ["AFN", formatMinorAmount(totalsAFN, "AFN")],
+              ["USD", formatMinorAmount(totalsUSD, "USD")],
+            ]}
+            footer={`${t("common.printedAt")}: ${formatDate(new Date(), locale)}`}
+          />
+          {investments.length === 0 ? (
+            <p className="py-6 text-center text-zinc-500">{t("partners.noInvestments")}</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-start text-sm">
+                <thead>
+                  <tr className="border-b border-zinc-200 text-xs uppercase tracking-wide text-zinc-500 dark:border-zinc-800">
+                    <th className="px-4 py-3 text-start font-medium">{t("partners.fields.date")}</th>
+                    <th className="px-4 py-3 text-start font-medium">{t("partners.fields.amount")}</th>
+                    <th className="px-4 py-3 text-start font-medium">{t("partners.fields.note")}</th>
+                    <th className="px-4 py-3 text-start font-medium">{t("partners.recordedBy")}</th>
+                    <th className="px-4 py-3 text-start font-medium print:hidden">{t("common.actions")}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                </thead>
+                <tbody>
+                  {investments.map((investment) => (
+                    <tr
+                      key={String(investment._id)}
+                      className="border-b border-zinc-100 last:border-0 dark:border-zinc-800/60"
+                    >
+                      <td className="px-4 py-3">{formatDate(investment.investedAt, locale)}</td>
+                      <td className="px-4 py-3 font-medium" dir="ltr">
+                        {formatMinorAmount(investment.amountMinor, investment.currency)}
+                      </td>
+                      <td className="px-4 py-3 text-zinc-500">{investment.note || "—"}</td>
+                      {/* "Created by / created date" — recording audit info. */}
+                      <td className="px-4 py-3 text-zinc-500">
+                        {formatDate(investment.createdAt ?? investment.investedAt, locale)}
+                      </td>
+                      <td className="px-4 py-3 print:hidden">
+                        <EntryRowActions kind="investment" entryId={String(investment._id)} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
       </Card>
     </div>
   );

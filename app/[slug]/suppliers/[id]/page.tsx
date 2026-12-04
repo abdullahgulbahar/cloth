@@ -21,6 +21,8 @@ import { LedgerFilters } from "../../_components/ledger-filters";
 import { LedgerEntryActions } from "../../_components/ledger-entry-actions";
 import { ledgerFiltersFromSearchParams } from "@/lib/ledger-params";
 import { Card, StatusBadge } from "../../../_components/ui";
+import { PrintButton } from "../../../_components/print-button";
+import { PrintHeader } from "../../../_components/print-header";
 import { SupplierForm } from "../../_components/party-form";
 import { TransactionForm } from "../../_components/transaction-form";
 import { InventoryTransactionForm } from "../../_components/inventory-transaction-form";
@@ -216,10 +218,19 @@ export default async function SupplierDetailPage({
       </Card>
 
       {movements.length > 0 ? (
-        <Card>
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-zinc-500">
-            {t("inventory.movementsFromSupplier")}
-          </h2>
+        <Card className="print:border-0 print:shadow-none">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 print:hidden">
+              {t("inventory.movementsFromSupplier")}
+            </h2>
+            <PrintButton targetId="supplier-movements-print" label={t("common.printPdf")} />
+          </div>
+          <div id="supplier-movements-print" data-print-root="">
+          <PrintHeader
+            shopName={shop.name}
+            title={`${supplier.name} — ${t("inventory.movementsFromSupplier")}`}
+            footer={`${t("common.printedAt")}: ${formatDate(new Date(), locale)}`}
+          />
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-start text-sm">
               <thead>
@@ -260,6 +271,7 @@ export default async function SupplierDetailPage({
                 ))}
               </tbody>
             </table>
+          </div>
           </div>
         </Card>
       ) : null}
