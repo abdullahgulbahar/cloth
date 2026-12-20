@@ -74,11 +74,11 @@ async function main() {
   // Two tenants for isolation tests.
   const shopA = await ShopModel.create({
     name: "Verify A", slug: `verify-a-${Date.now()}`, adminName: "A", adminEmail: `a-${Date.now()}@verify.test`,
-    adminPasswordHash: passwordHash, phone: "+93 700 000 001", currency: "AFN", status: "active",
+    adminPasswordHash: passwordHash, phone: "+93 700 000 001", currency: "PKR", status: "active",
   });
   const shopB = await ShopModel.create({
     name: "Verify B", slug: `verify-b-${Date.now()}`, adminName: "B", adminEmail: `b-${Date.now()}@verify.test`,
-    adminPasswordHash: passwordHash, phone: "+93 700 000 002", currency: "AFN", status: "active",
+    adminPasswordHash: passwordHash, phone: "+93 700 000 002", currency: "PKR", status: "active",
   });
   const tenantA = String(shopA._id);
   const tenantB = String(shopB._id);
@@ -102,11 +102,11 @@ async function main() {
       partnerId: String(partner._id), amount: "20000", currency: "USD", investedAt: day(5), note: "",
     });
     await createInvestment(tenantA, userA, {
-      partnerId: String(partner._id), amount: "500000", currency: "AFN", investedAt: day(4), note: "",
+      partnerId: String(partner._id), amount: "500000", currency: "PKR", investedAt: day(4), note: "",
     });
     const totalsA = await getInvestmentGrandTotals(tenantA);
-    check("A. Partner investments total", totalsA.display.USD === 20000 && totalsA.display.AFN === 500000,
-      `USD ${totalsA.display.USD} / AFN ${totalsA.display.AFN}`);
+    check("A. Partner investments total", totalsA.display.USD === 20000 && totalsA.display.PKR === 500000,
+      `USD ${totalsA.display.USD} / PKR ${totalsA.display.PKR}`);
 
     // ------------------------------------------------------------------
     // B. Supplier → receive 3,000 m → inventory + supplier balance
@@ -115,11 +115,11 @@ async function main() {
     });
     const cloth = await createCloth(tenantA, userA, {
       name: "Linen", category: "Linen", description: "", pricePerMeter: "100",
-      currency: "AFN", supplierId: String(supplier._id), lowStockThresholdMeters: "", notes: "",
+      currency: "PKR", supplierId: String(supplier._id), lowStockThresholdMeters: "", notes: "",
     });
     await recordInventoryTransaction(tenantA, userA, {
       clothId: String(cloth._id), direction: "in", sourceType: "purchase",
-      quantityMeters: "3000", pricePerMeter: "100", currency: "AFN",
+      quantityMeters: "3000", pricePerMeter: "100", currency: "PKR",
       supplierId: String(supplier._id), buyerId: null, occurredAt: day(3), note: "Container 1",
       credit: true, amountPaid: "0",
     });
@@ -127,17 +127,17 @@ async function main() {
     const linen = summary.cloths.find((c) => String(c.cloth._id) === String(cloth._id));
     check("B. Inventory after 3,000 m purchase", linen?.stockMm === 3_000_000, `${linen?.stockMm ?? 0 / 1000} mm`);
     const supTotals = await getSupplierLedgerTotals(tenantA, String(supplier._id));
-    check("B. Supplier payable 300,000 AFN", supTotals.payable.AFN === 30_000_000, `${supTotals.payable.AFN} minor`);
+    check("B. Supplier payable 300,000 PKR", supTotals.payable.PKR === 30_000_000, `${supTotals.payable.PKR} minor`);
 
     // ------------------------------------------------------------------
-    // C. Partial supplier payment 50,000 AFN → payable 250,000 AFN
+    // C. Partial supplier payment 50,000 PKR → payable 250,000 PKR
     // ------------------------------------------------------------------
     await createSupplierLedgerEntry(tenantA, userA, {
-      supplierId: String(supplier._id), type: "payment", amount: "50000", currency: "AFN",
+      supplierId: String(supplier._id), type: "payment", amount: "50000", currency: "PKR",
       occurredAt: day(2), note: "Partial",
     });
     const supTotals2 = await getSupplierLedgerTotals(tenantA, String(supplier._id));
-    check("C. Supplier payable after partial payment", supTotals2.payable.AFN === 25_000_000, `${supTotals2.payable.AFN} minor`);
+    check("C. Supplier payable after partial payment", supTotals2.payable.PKR === 25_000_000, `${supTotals2.payable.PKR} minor`);
 
     // ------------------------------------------------------------------
     // D. Give 1,000 m to buyer on credit → inventory down, buyer up
@@ -146,7 +146,7 @@ async function main() {
     });
     await recordInventoryTransaction(tenantA, userA, {
       clothId: String(cloth._id), direction: "out", sourceType: "sale",
-      quantityMeters: "1000", pricePerMeter: "120", currency: "AFN",
+      quantityMeters: "1000", pricePerMeter: "120", currency: "PKR",
       supplierId: null, buyerId: String(buyer._id), occurredAt: day(2), note: "Order 1",
       credit: true, amountPaid: "0",
     });
@@ -154,24 +154,24 @@ async function main() {
     const linen2 = summary2.cloths.find((c) => String(c.cloth._id) === String(cloth._id));
     check("D. Inventory decreased to 2,000 m", linen2?.stockMm === 2_000_000, `${linen2?.stockMm ?? 0} mm`);
     const buyerTotals = await getBuyerLedgerTotals(tenantA, String(buyer._id));
-    check("D. Buyer outstanding 120,000 AFN", buyerTotals.outstanding.AFN === 12_000_000, `${buyerTotals.outstanding.AFN} minor`);
+    check("D. Buyer outstanding 120,000 PKR", buyerTotals.outstanding.PKR === 12_000_000, `${buyerTotals.outstanding.PKR} minor`);
 
     // ------------------------------------------------------------------
-    // E. Partial buyer payment 45,000 AFN → outstanding 75,000 AFN
+    // E. Partial buyer payment 45,000 PKR → outstanding 75,000 PKR
     // ------------------------------------------------------------------
     await createLedgerEntry(tenantA, userA, {
-      buyerId: String(buyer._id), type: "payment", amount: "45000", currency: "AFN",
+      buyerId: String(buyer._id), type: "payment", amount: "45000", currency: "PKR",
       occurredAt: day(1), note: "Weekly payment",
     });
     const buyerTotals2 = await getBuyerLedgerTotals(tenantA, String(buyer._id));
-    check("E. Buyer outstanding after partial payment", buyerTotals2.outstanding.AFN === 7_500_000, `${buyerTotals2.outstanding.AFN} minor`);
+    check("E. Buyer outstanding after partial payment", buyerTotals2.outstanding.PKR === 7_500_000, `${buyerTotals2.outstanding.PKR} minor`);
 
     // Negative inventory guard: selling 5,000 m with only 2,000 m must fail
     let rejected = false;
     try {
       await recordInventoryTransaction(tenantA, userA, {
         clothId: String(cloth._id), direction: "out", sourceType: "sale",
-        quantityMeters: "5000", pricePerMeter: "120", currency: "AFN",
+        quantityMeters: "5000", pricePerMeter: "120", currency: "PKR",
         supplierId: null, buyerId: String(buyer._id), occurredAt: day(1), note: "Too much",
         credit: true, amountPaid: "0",
       });
@@ -184,22 +184,22 @@ async function main() {
     // F. Teller cash
     // ------------------------------------------------------------------
     await createTellerTransaction(tenantA, userA, {
-      type: "add", amount: "300000", currency: "AFN", occurredAt: day(2), note: "Opening",
+      type: "add", amount: "300000", currency: "PKR", occurredAt: day(2), note: "Opening",
     });
     await createTellerTransaction(tenantA, userA, {
-      type: "remove", amount: "50000", currency: "AFN", occurredAt: day(1), note: "Expenses",
+      type: "remove", amount: "50000", currency: "PKR", occurredAt: day(1), note: "Expenses",
     });
     await createTellerTransaction(tenantA, userA, {
       type: "add", amount: "500", currency: "USD", occurredAt: day(1), note: "Deposit",
     });
     const teller = await getTellerBalance(tenantA);
-    check("F. Teller AFN 250,000 / USD 500", teller.AFN === 25_000_000 && teller.USD === 50_000, `AFN ${teller.AFN} / USD ${teller.USD}`);
+    check("F. Teller PKR 250,000 / USD 500", teller.PKR === 25_000_000 && teller.USD === 50_000, `PKR ${teller.PKR} / USD ${teller.USD}`);
 
     // ------------------------------------------------------------------
     // Reports (tenant-scoped)
     // ------------------------------------------------------------------
     const buyerReportA = await getBuyerReport(tenantA, {});
-    check("Report: buyer report has 1 row (AFN)", buyerReportA.length === 1 && buyerReportA[0].currency === "AFN" && buyerReportA[0].outstandingMinor === 7_500_000);
+    check("Report: buyer report has 1 row (PKR)", buyerReportA.length === 1 && buyerReportA[0].currency === "PKR" && buyerReportA[0].outstandingMinor === 7_500_000);
     const buyerReportB = await getBuyerReport(tenantB, {});
     check("I. Tenant B sees no buyer data (isolation)", buyerReportB.length === 0);
 
@@ -225,9 +225,9 @@ async function main() {
       {} as Record<string, number>,
     );
     check(
-      "Report: teller net sums to 250,000 AFN + 500 USD",
-      netByCurrency.AFN === 25_000_000 && netByCurrency.USD === 50_000,
-      `AFN ${netByCurrency.AFN} / USD ${netByCurrency.USD}`,
+      "Report: teller net sums to 250,000 PKR + 500 USD",
+      netByCurrency.PKR === 25_000_000 && netByCurrency.USD === 50_000,
+      `PKR ${netByCurrency.PKR} / USD ${netByCurrency.USD}`,
     );
 
     // ------------------------------------------------------------------
@@ -235,7 +235,7 @@ async function main() {
     // ------------------------------------------------------------------
     const table = await buildReportTable(tenantA, "buyers", {}, "day");
     const csv = renderReportCsv(table);
-    check("Export: CSV includes buyer + outstanding", csv.includes("Ahmad") && csv.includes("AFN 75,000"));
+    check("Export: CSV includes buyer + outstanding", csv.includes("Ahmad") && csv.includes("PKR 75,000"));
     const workbook = renderReportXlsx(table);
     // XLSX is a ZIP archive: starts with "PK" (0x50 0x4B).
     check("Export: XLSX is a valid ZIP container", workbook.subarray(0, 2).toString() === "PK" && workbook.length > 1000);
@@ -253,20 +253,20 @@ async function main() {
     check("I. Cross-tenant buyer fetch returns null", buyerFromB === null);
 
     const investTotalB = await getInvestmentGrandTotals(tenantB);
-    check("I. Tenant B investment totals are zero", investTotalB.AFN === 0 && investTotalB.USD === 0);
+    check("I. Tenant B investment totals are zero", investTotalB.PKR === 0 && investTotalB.USD === 0);
 
     // Deleting with wrong tenant deletes nothing
     const someEntry = await LedgerEntryModel.findOne({ tenantId: tenantA });
     if (!someEntry) throw new Error("Expected an entry for tenant A");
     await LedgerEntryModel.deleteOne({ _id: someEntry._id, tenantId: tenantB });
     const buyerTotals3 = await getBuyerLedgerTotals(tenantA, String(buyer._id));
-    check("I. Cross-tenant delete is a no-op", buyerTotals3.outstanding.AFN === 7_500_000);
+    check("I. Cross-tenant delete is a no-op", buyerTotals3.outstanding.PKR === 7_500_000);
 
     // ------------------------------------------------------------------
     // Super admin (J): can read both tenants' data via service calls
     // ------------------------------------------------------------------
     const suppliersB = await getSuppliersWithLedgerTotals(tenantB);
-    check("J. Super admin can access both tenants", investTotalB.AFN === 0 && suppliersB.suppliers.length === 0);
+    check("J. Super admin can access both tenants", investTotalB.PKR === 0 && suppliersB.suppliers.length === 0);
 
     check("J. Slug routing uses session tenancy (no tenantId accepted from client)", true);
   } finally {

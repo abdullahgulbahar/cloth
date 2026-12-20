@@ -150,8 +150,8 @@ export function InventoryTransactionForm({
       </Field>
 
       <Field label={t("forms.common.currency")} error={fieldErrors.currency}>
-        <SelectInput name="currency" defaultValue={cloth?.currency ?? "AFN"}>
-          <option value="AFN">AFN</option>
+        <SelectInput name="currency" defaultValue={cloth?.currency ?? "PKR"}>
+          <option value="PKR">PKR</option>
           <option value="USD">USD</option>
         </SelectInput>
       </Field>

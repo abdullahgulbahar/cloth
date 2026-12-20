@@ -1,7 +1,7 @@
-export const CURRENCIES = ["AFN", "USD"] as const;
+export const CURRENCIES = ["PKR", "USD"] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
-export const DEFAULT_CURRENCY: Currency = "AFN";
+export const DEFAULT_CURRENCY: Currency = "PKR";
 
 export const SHOP_STATUSES = ["active", "inactive"] as const;
 export type ShopStatus = (typeof SHOP_STATUSES)[number];

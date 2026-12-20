@@ -43,7 +43,7 @@ export interface ReportTable {
   sections?: ReportSection[];
 }
 
-function money(minor: number, currency: "AFN" | "USD"): string {
+function money(minor: number, currency: "PKR" | "USD"): string {
   return formatMinorAmount(minor, currency);
 }
 
@@ -64,7 +64,7 @@ function normalizedPhone(raw: string): string {
     return `+93 ${core.slice(0, 3)} ${core.slice(3, 6)} ${core.slice(6, 9)}`;
   }
   // Not a recognized mobile number: return the original trimmed value so a
-  // non-AFN number or unusual format is still shown rather than blanked.
+  // non-PKR number or unusual format is still shown rather than blanked.
   return String(raw).trim();
 }
 

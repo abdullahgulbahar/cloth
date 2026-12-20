@@ -57,8 +57,8 @@ export function EmployeeForm({
       </Field>
 
       <Field label={t("employees.fields.salaryCurrency")} error={fieldErrors.salaryCurrency}>
-        <SelectInput name="salaryCurrency" defaultValue={values?.salaryCurrency ?? "AFN"}>
-          <option value="AFN">AFN</option>
+        <SelectInput name="salaryCurrency" defaultValue={values?.salaryCurrency ?? "PKR"}>
+          <option value="PKR">PKR</option>
           <option value="USD">USD</option>
         </SelectInput>
       </Field>

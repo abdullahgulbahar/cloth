@@ -20,25 +20,25 @@ async function main() {
   const passwordHash = await bcrypt.hash("Debug@12345", 4);
   const shop = await ShopModel.create({
     name: "Debug", slug: `debug-${Date.now()}`, adminName: "D", adminEmail: `d-${Date.now()}@t.test`,
-    adminPasswordHash: passwordHash, phone: "+93 700 000 009", currency: "AFN", status: "active",
+    adminPasswordHash: passwordHash, phone: "+93 700 000 009", currency: "PKR", status: "active",
   });
   const tenantId = String(shop._id);
   const user = String((await (await import("../lib/models")).UserModel.create({
     name: "D", email: `d-${Date.now()}@t.test`, passwordHash, role: "merchant_admin", tenantId: shop._id, isActive: true,
   }))._id);
 
-  const cotton = await createCloth(tenantId, user, { name: "Cotton", category: "", description: "", pricePerMeter: "100", currency: "AFN", supplierId: null, lowStockThresholdMeters: "", notes: "" });
+  const cotton = await createCloth(tenantId, user, { name: "Cotton", category: "", description: "", pricePerMeter: "100", currency: "PKR", supplierId: null, lowStockThresholdMeters: "", notes: "" });
   const sup = await createSupplier(tenantId, user, { code: "C1", name: "Supplier A", companyName: "", phone: "", address: "", notes: "", status: "active" });
   const buyer = await createBuyer(tenantId, user, { code: "C2", name: "Ahmad", shopName: "", phone: "", address: "", notes: "", status: "active" });
 
   await recordInventoryTransaction(tenantId, user, {
     clothId: String(cotton._id), direction: "in", sourceType: "purchase",
-    quantityMeters: "3000", pricePerMeter: "100", currency: "AFN",
+    quantityMeters: "3000", pricePerMeter: "100", currency: "PKR",
     supplierId: String(sup._id), buyerId: null, occurredAt: day(1), note: "", credit: true, amountPaid: "0",
   });
   await recordInventoryTransaction(tenantId, user, {
     clothId: String(cotton._id), direction: "out", sourceType: "sale",
-    quantityMeters: "1000", pricePerMeter: "100", currency: "AFN",
+    quantityMeters: "1000", pricePerMeter: "100", currency: "PKR",
     supplierId: null, buyerId: String(buyer._id), occurredAt: day(0), note: "", credit: true, amountPaid: "0",
   });
 

@@ -97,10 +97,10 @@ export default async function SuppliersPage({
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">
-              {t("suppliers.payableAFN")}
+              {t("suppliers.payablePKR")}
             </div>
             <div className="mt-1 text-lg font-semibold" dir="ltr">
-              {formatMinorAmount(overall.payable.AFN, "AFN")}
+              {formatMinorAmount(overall.payable.PKR, "PKR")}
             </div>
           </div>
           <div>
@@ -140,7 +140,7 @@ export default async function SuppliersPage({
                   <th className="px-4 py-3 text-start font-medium">{t("suppliers.fields.name")}</th>
                   <th className="px-4 py-3 text-start font-medium">{t("suppliers.fields.companyName")}</th>
                   <th className="px-4 py-3 text-start font-medium">{t("suppliers.fields.phone")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("suppliers.payableAFN")}</th>
+                  <th className="px-4 py-3 text-start font-medium">{t("suppliers.payablePKR")}</th>
                   <th className="px-4 py-3 text-start font-medium">{t("suppliers.payableUSD")}</th>
                   <th className="px-4 py-3 text-start font-medium">{t("common.status")}</th>
                 </tr>
@@ -167,7 +167,7 @@ export default async function SuppliersPage({
                       {supplier.phone || "—"}
                     </td>
                     <td className="px-4 py-3 font-medium" dir="ltr">
-                      {formatMinorAmount(totals.payable.AFN, "AFN")}
+                      {formatMinorAmount(totals.payable.PKR, "PKR")}
                     </td>
                     <td className="px-4 py-3 font-medium" dir="ltr">
                       {formatMinorAmount(totals.payable.USD, "USD")}

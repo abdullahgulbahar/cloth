@@ -106,7 +106,7 @@ export default async function BuyerDetailPage({
               {t("buyers.goodsGiven")}
             </div>
             <div className="mt-1 flex flex-col text-sm font-medium" dir="ltr">
-              <span>{formatMinorAmount(totals.goods.AFN, "AFN")}</span>
+              <span>{formatMinorAmount(totals.goods.PKR, "PKR")}</span>
               <span>{formatMinorAmount(totals.goods.USD, "USD")}</span>
             </div>
           </div>
@@ -115,7 +115,7 @@ export default async function BuyerDetailPage({
               {t("buyers.paymentsReceived")}
             </div>
             <div className="mt-1 flex flex-col text-sm font-medium" dir="ltr">
-              <span>{formatMinorAmount(totals.payments.AFN, "AFN")}</span>
+              <span>{formatMinorAmount(totals.payments.PKR, "PKR")}</span>
               <span>{formatMinorAmount(totals.payments.USD, "USD")}</span>
             </div>
           </div>
@@ -124,7 +124,7 @@ export default async function BuyerDetailPage({
               {t("buyers.outstanding")}
             </div>
             <div className="mt-1 flex flex-col text-lg font-semibold" dir="ltr">
-              <span>{formatMinorAmount(totals.outstanding.AFN, "AFN")}</span>
+              <span>{formatMinorAmount(totals.outstanding.PKR, "PKR")}</span>
               <span>{formatMinorAmount(totals.outstanding.USD, "USD")}</span>
             </div>
           </div>
@@ -209,7 +209,7 @@ export default async function BuyerDetailPage({
                   id: String(entry._id),
                   type: entry.type,
                   amount: String(entry.amountMinor / 100),
-                  currency: entry.currency as "AFN" | "USD",
+                  currency: entry.currency as "PKR" | "USD",
                   date: entry.occurredAt.toISOString(),
                   note: entry.note ?? "",
                   billNo: entry.billNo ?? "",

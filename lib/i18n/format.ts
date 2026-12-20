@@ -7,7 +7,7 @@ export { formatMinorAmount } from "../money";
 /**
  * Formats a money amount in its ORIGINAL currency.
  * Never converts — amounts are stored and displayed in the currency
- * they were entered in (AFN or USD).
+ * they were entered in (PKR or USD).
  */
 export function formatCurrency(
   amount: number,

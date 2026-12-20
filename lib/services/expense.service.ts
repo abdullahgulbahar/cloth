@@ -118,24 +118,24 @@ export async function deleteExpense(tenantId: string, expenseId: string): Promis
 }
 
 export interface ExpenseTotals {
-  AFN: number;
+  PKR: number;
   USD: number;
-  display: Record<"AFN" | "USD", number>;
+  display: Record<"PKR" | "USD", number>;
 }
 
 export async function getExpenseTotals(tenantId: string): Promise<ExpenseTotals> {
   assertTenantId(tenantId);
   await connectToDatabase();
-  const rows = await ExpenseModel.aggregate<{ _id: "AFN" | "USD"; total: number }>([
+  const rows = await ExpenseModel.aggregate<{ _id: "PKR" | "USD"; total: number }>([
     { $match: { tenantId: toObjectId(tenantId) } },
     { $group: { _id: "$currency", total: { $sum: "$amountMinor" } } },
   ]);
-  const totals = { AFN: 0, USD: 0 };
+  const totals = { PKR: 0, USD: 0 };
   for (const row of rows) totals[row._id] = row.total;
   return {
     ...totals,
     display: {
-      AFN: fromMinorUnits(totals.AFN, "AFN"),
+      PKR: fromMinorUnits(totals.PKR, "PKR"),
       USD: fromMinorUnits(totals.USD, "USD"),
     },
   };

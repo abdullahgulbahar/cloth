@@ -18,7 +18,7 @@ export interface LedgerEntryActionData {
   id: string;
   type: string;
   amount: string;
-  currency: "AFN" | "USD";
+  currency: "PKR" | "USD";
   date: string;
   note: string;
   billNo: string;
@@ -176,7 +176,7 @@ export function LedgerEntryActions({
 
               <Field label={t("forms.common.currency")} error={fieldErrors.currency}>
                 <SelectInput name="currency" defaultValue={entry.currency}>
-                  <option value="AFN">AFN</option>
+                  <option value="PKR">PKR</option>
                   <option value="USD">USD</option>
                 </SelectInput>
               </Field>

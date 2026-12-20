@@ -20,7 +20,7 @@ const employeeSchema = new Schema(
     role: { type: String, trim: true, maxlength: 120, default: "" },
     /** Monthly salary in integer minor units (0 = not set). */
     salaryAmountMinor: { type: Number, min: 0, default: 0 },
-    salaryCurrency: { type: String, enum: CURRENCIES, default: "AFN" },
+    salaryCurrency: { type: String, enum: CURRENCIES, default: "PKR" },
     notes: { type: String, trim: true, maxlength: 2000, default: "" },
     status: {
       type: String,

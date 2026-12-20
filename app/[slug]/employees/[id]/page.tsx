@@ -50,7 +50,7 @@ export default async function EditEmployeePage({
             role: employee.role,
             salaryAmount:
               (employee.salaryAmountMinor ?? 0) > 0 ? String(employee.salaryAmountMinor / 100) : "",
-            salaryCurrency: employee.salaryCurrency ?? "AFN",
+            salaryCurrency: employee.salaryCurrency ?? "PKR",
             notes: employee.notes,
             status: employee.status,
           }}

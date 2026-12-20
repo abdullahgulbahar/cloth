@@ -23,11 +23,11 @@ import { PrintButton } from "../../_components/print-button";
 import { PrintHeader } from "../../_components/print-header";
 
 function MoneyPair({
-  afn,
+  pkr,
   usd,
   size = "md",
 }: {
-  afn: number;
+  pkr: number;
   usd: number;
   size?: "sm" | "md" | "lg";
 }) {
@@ -38,7 +38,7 @@ function MoneyPair({
   }[size];
   return (
     <div className="flex flex-col" dir="ltr">
-      <span className={cls}>{formatMinorAmount(afn, "AFN")}</span>
+      <span className={cls}>{formatMinorAmount(pkr, "PKR")}</span>
       <span className={cls}>{formatMinorAmount(usd, "USD")}</span>
     </div>
   );
@@ -109,10 +109,10 @@ export default async function TenantDashboardPage({
 
   // Buyers/suppliers with a non-zero outstanding balance.
   const buyersWithBalance = buyerData.buyers.filter(
-    ({ totals }) => totals.outstanding.AFN !== 0 || totals.outstanding.USD !== 0,
+    ({ totals }) => totals.outstanding.PKR !== 0 || totals.outstanding.USD !== 0,
   ).length;
   const suppliersWithBalance = supplierData.suppliers.filter(
-    ({ totals }) => totals.payable.AFN !== 0 || totals.payable.USD !== 0,
+    ({ totals }) => totals.payable.PKR !== 0 || totals.payable.USD !== 0,
   ).length;
 
   return (
@@ -163,7 +163,7 @@ export default async function TenantDashboardPage({
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">{t("partners.totalInvestment")}</div>
-            <MoneyPair afn={investmentTotals.AFN} usd={investmentTotals.USD} />
+            <MoneyPair pkr={investmentTotals.PKR} usd={investmentTotals.USD} />
           </div>
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">{t("partners.count")}</div>
@@ -185,7 +185,7 @@ export default async function TenantDashboardPage({
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">{t("buyers.outstanding")}</div>
-            <MoneyPair afn={buyerData.overall.outstanding.AFN} usd={buyerData.overall.outstanding.USD} />
+            <MoneyPair pkr={buyerData.overall.outstanding.PKR} usd={buyerData.overall.outstanding.USD} />
           </div>
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">{t("dashboard.buyersWithBalance")}</div>
@@ -207,7 +207,7 @@ export default async function TenantDashboardPage({
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">{t("suppliers.payable")}</div>
-            <MoneyPair afn={supplierData.overall.payable.AFN} usd={supplierData.overall.payable.USD} />
+            <MoneyPair pkr={supplierData.overall.payable.PKR} usd={supplierData.overall.payable.USD} />
           </div>
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">{t("dashboard.suppliersWithBalance")}</div>
@@ -234,9 +234,9 @@ export default async function TenantDashboardPage({
             </div>
           </div>
           <div>
-            <div className="text-xs uppercase tracking-wide text-zinc-500">{t("inventory.valueAFN")}</div>
+            <div className="text-xs uppercase tracking-wide text-zinc-500">{t("inventory.valuePKR")}</div>
             <div className="mt-1 text-lg font-semibold" dir="ltr">
-              {formatMinorAmount(inventory.valueByCurrency.AFN, "AFN")}
+              {formatMinorAmount(inventory.valueByCurrency.PKR, "PKR")}
             </div>
           </div>
           <div>
@@ -280,9 +280,9 @@ export default async function TenantDashboardPage({
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <div className="text-xs uppercase tracking-wide text-zinc-500">{t("teller.cashAFN")}</div>
+            <div className="text-xs uppercase tracking-wide text-zinc-500">{t("teller.cashPKR")}</div>
             <div className="mt-1 text-2xl font-semibold" dir="ltr">
-              {formatMinorAmount(teller.AFN, "AFN")}
+              {formatMinorAmount(teller.PKR, "PKR")}
             </div>
           </div>
           <div>

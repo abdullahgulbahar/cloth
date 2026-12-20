@@ -281,7 +281,7 @@ interface MovementCore {
   billNo: string;
   pricePerMeterMinor: number;
   totalValueMinor: number;
-  currency: "AFN" | "USD";
+  currency: "PKR" | "USD";
   sourceType: InventorySourceType;
   supplierId: mongoose.Types.ObjectId | null;
   buyerId: mongoose.Types.ObjectId | null;
@@ -403,7 +403,7 @@ export async function recordInventoryTransaction(
     billNo: input.billNo ?? "",
     pricePerMeterMinor,
     totalValueMinor,
-    currency: input.currency as "AFN" | "USD",
+    currency: input.currency as "PKR" | "USD",
     sourceType: input.sourceType,
     supplierId: input.supplierId ? toObjectId(input.supplierId) : null,
     buyerId: input.buyerId ? toObjectId(input.buyerId) : null,
@@ -523,7 +523,7 @@ export interface ClothStockView {
 export interface InventorySummary {
   cloths: ClothStockView[];
   totalMetersMm: number;
-  valueByCurrency: { AFN: number; USD: number; display: Record<"AFN" | "USD", number> };
+  valueByCurrency: { PKR: number; USD: number; display: Record<"PKR" | "USD", number> };
   /** Cloths at/below their low-stock threshold (for dashboard warnings). */
   lowStock: ClothStockView[];
 }
@@ -542,11 +542,11 @@ export async function getInventorySummary(tenantId: string): Promise<InventorySu
     return { cloth, stockMm, valueMinor, low };
   });
 
-  const valueByCurrency = { AFN: 0, USD: 0 };
+  const valueByCurrency = { PKR: 0, USD: 0 };
   let totalMetersMm = 0;
   for (const view of views) {
     totalMetersMm += view.stockMm;
-    if (view.cloth.currency === "AFN") valueByCurrency.AFN += view.valueMinor;
+    if (view.cloth.currency === "PKR") valueByCurrency.PKR += view.valueMinor;
     else valueByCurrency.USD += view.valueMinor;
   }
 
@@ -555,10 +555,10 @@ export async function getInventorySummary(tenantId: string): Promise<InventorySu
     lowStock: views.filter((view) => view.low),
     totalMetersMm,
     valueByCurrency: {
-      AFN: valueByCurrency.AFN,
+      PKR: valueByCurrency.PKR,
       USD: valueByCurrency.USD,
       display: {
-        AFN: valueByCurrency.AFN / 100,
+        PKR: valueByCurrency.PKR / 100,
         USD: valueByCurrency.USD / 100,
       },
     },

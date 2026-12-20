@@ -130,7 +130,7 @@ export default async function ReportsPage({ params, searchParams }: ReportsPageP
             <span className={filterLabel}>{t("reports.filters.currency")}</span>
             <select name="currency" form="report-filters" defaultValue={resolved.currency} className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900">
               <option value="">{t("reports.filters.all")}</option>
-              <option value="AFN">AFN</option>
+              <option value="PKR">PKR</option>
               <option value="USD">USD</option>
             </select>
           </label>

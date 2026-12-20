@@ -4,7 +4,7 @@ import { CURRENCIES, EXPENSE_CATEGORIES } from "../constants";
 /**
  * Shop expenses (rent, warehouse, taxes, kitchen, transfers, electricity…).
  * Amounts follow the same integer-minor-unit rule as every other money field
- * and are always kept per currency (AFN / USD are never combined).
+ * and are always kept per currency (PKR / USD are never combined).
  */
 const expenseSchema = new Schema(
   {

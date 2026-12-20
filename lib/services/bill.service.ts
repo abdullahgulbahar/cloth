@@ -27,7 +27,7 @@ export interface BillSearchRow {
   type: string;
   billNo: string;
   amountMinor: number;
-  currency: "AFN" | "USD";
+  currency: "PKR" | "USD";
   occurredAt: Date;
   note: string;
   receivedBy: string;
@@ -97,7 +97,7 @@ export async function searchBills(tenantId: string, query: string): Promise<Bill
       type: entry.type,
       billNo: entry.billNo ?? "",
       amountMinor: entry.amountMinor,
-      currency: entry.currency as "AFN" | "USD",
+      currency: entry.currency as "PKR" | "USD",
       occurredAt: entry.occurredAt,
       note: entry.note ?? "",
       receivedBy: entry.receivedBy ?? "",
@@ -114,7 +114,7 @@ export async function searchBills(tenantId: string, query: string): Promise<Bill
       type: entry.type,
       billNo: entry.billNo ?? "",
       amountMinor: entry.amountMinor,
-      currency: entry.currency as "AFN" | "USD",
+      currency: entry.currency as "PKR" | "USD",
       occurredAt: entry.occurredAt,
       note: entry.note ?? "",
       receivedBy: entry.receivedBy ?? "",
@@ -141,7 +141,7 @@ export async function searchBills(tenantId: string, query: string): Promise<Bill
       type: movement.sourceType,
       billNo: movement.billNo ?? "",
       amountMinor: movement.totalValueMinor,
-      currency: movement.currency as "AFN" | "USD",
+      currency: movement.currency as "PKR" | "USD",
       occurredAt: movement.occurredAt,
       note: movement.note ?? "",
       receivedBy: "",

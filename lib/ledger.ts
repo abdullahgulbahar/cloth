@@ -105,11 +105,11 @@ export interface LedgerRow {
 export interface LedgerView {
   rows: LedgerRow[];
   /** Balance accumulated BEFORE the filtered window (per currency). */
-  opening: Record<"AFN" | "USD", number>;
+  opening: Record<"PKR" | "USD", number>;
   /** Balance at the end of the filtered window (per currency). */
-  closing: Record<"AFN" | "USD", number>;
-  totalDebits: Record<"AFN" | "USD", number>;
-  totalCredits: Record<"AFN" | "USD", number>;
+  closing: Record<"PKR" | "USD", number>;
+  totalDebits: Record<"PKR" | "USD", number>;
+  totalCredits: Record<"PKR" | "USD", number>;
   /** Filters actually applied (dates normalized) for display. */
   filters: LedgerFilters;
 }
@@ -146,7 +146,7 @@ export function buildLedgerView(
   };
 
   // Opening balance: everything before the window, same currency/type filters.
-  const opening: Record<"AFN" | "USD", number> = { AFN: 0, USD: 0 };
+  const opening: Record<"PKR" | "USD", number> = { PKR: 0, USD: 0 };
   for (const entry of entries) {
     const beforeWindow = from && entry.date < from;
     if (!beforeWindow) continue;
@@ -156,9 +156,9 @@ export function buildLedgerView(
     opening[entry.currency] += semantics.debitPositive ? delta : -delta;
   }
 
-  const totalDebits: Record<"AFN" | "USD", number> = { AFN: 0, USD: 0 };
-  const totalCredits: Record<"AFN" | "USD", number> = { AFN: 0, USD: 0 };
-  const closing: Record<"AFN" | "USD", number> = { ...opening };
+  const totalDebits: Record<"PKR" | "USD", number> = { PKR: 0, USD: 0 };
+  const totalCredits: Record<"PKR" | "USD", number> = { PKR: 0, USD: 0 };
+  const closing: Record<"PKR" | "USD", number> = { ...opening };
 
   const sorted = [...entries]
     .filter(inWindow)

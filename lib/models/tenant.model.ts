@@ -24,7 +24,7 @@ const shopSchema = new Schema(
     },
     adminPasswordHash: { type: String, required: true, select: false },
     phone: { type: String, required: true, trim: true },
-    currency: { type: String, enum: ["AFN", "USD"], required: true, default: "AFN" },
+    currency: { type: String, enum: ["PKR", "USD"], required: true, default: "PKR" },
     status: { type: String, enum: SHOP_STATUSES, required: true, default: "active" },
     /**
      * Module 4: when false (default) inventory movements that would drive a

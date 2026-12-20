@@ -106,7 +106,7 @@ export interface PeriodRow {
   investmentsMinor: number;
   tellerInMinor: number;
   tellerOutMinor: number;
-  /** AFN/USD kept separate: totals per currency are returned as maps. */
+  /** PKR/USD kept separate: totals per currency are returned as maps. */
   currency: Currency;
 }
 
@@ -322,7 +322,7 @@ export async function getBuyerReport(
   // the report always shows every buyer's information and balance.
   // Party and currency filters constrain the zero rows too — filtering to one
   // buyer/currency must never emit rows for anyone else.
-  const reportCurrencies: Currency[] = filters.currency ? [filters.currency] : ["AFN", "USD"];
+  const reportCurrencies: Currency[] = filters.currency ? [filters.currency] : ["PKR", "USD"];
   for (const buyer of buyers) {
     if (filters.buyerId && String(buyer._id) !== filters.buyerId) continue;
     for (const currency of reportCurrencies) {
@@ -448,7 +448,7 @@ export async function getSupplierReport(
 
   // Include suppliers with no activity in the window as explicit zero rows.
   // Party and currency filters constrain the zero rows too.
-  const reportCurrencies: Currency[] = filters.currency ? [filters.currency] : ["AFN", "USD"];
+  const reportCurrencies: Currency[] = filters.currency ? [filters.currency] : ["PKR", "USD"];
   for (const supplier of suppliers) {
     if (filters.supplierId && String(supplier._id) !== filters.supplierId) continue;
     for (const currency of reportCurrencies) {
@@ -592,7 +592,7 @@ export async function getInventoryReport(
       currentMm,
       pricePerMeterMinor: price,
       valueMinor: Math.round((currentMm / 1000) * price),
-      currency: (cloth.currency ?? "AFN") as Currency,
+      currency: (cloth.currency ?? "PKR") as Currency,
     });
   }
 
@@ -705,7 +705,7 @@ export function formatPeriodMoney(minor: number, currency: Currency): string {
 }
 
 export function minorToUnits(minor: number): number {
-  return fromMinorUnits(minor, "AFN" as Currency);
+  return fromMinorUnits(minor, "PKR" as Currency);
 }
 
 export function metersToText(mm: number): string {

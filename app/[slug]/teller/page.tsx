@@ -53,10 +53,10 @@ export default async function TellerPage({
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">
-              {t("teller.cashAFN")}
+              {t("teller.cashPKR")}
             </div>
             <div className="mt-1 text-2xl font-semibold" dir="ltr">
-              {formatMinorAmount(ledgerView.closing.AFN, "AFN")}
+              {formatMinorAmount(ledgerView.closing.PKR, "PKR")}
             </div>
           </div>
           <div>

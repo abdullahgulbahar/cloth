@@ -70,8 +70,8 @@ export function ClothForm({
       </Field>
 
       <Field label={t("forms.common.currency")} error={fieldErrors.currency} hint={t("forms.common.currencyHint")}>
-        <SelectInput name="currency" defaultValue={values?.currency ?? "AFN"}>
-          <option value="AFN">AFN</option>
+        <SelectInput name="currency" defaultValue={values?.currency ?? "PKR"}>
+          <option value="PKR">PKR</option>
           <option value="USD">USD</option>
         </SelectInput>
       </Field>

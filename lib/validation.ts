@@ -101,7 +101,7 @@ export function validateShopInput(
 
   const currency = String(raw.currency ?? "") as Currency;
   if (!(CURRENCIES as readonly string[]).includes(currency)) {
-    errors.currency = "Currency must be AFN or USD.";
+    errors.currency = "Currency must be PKR or USD.";
   }
 
   const status = String(raw.status ?? SHOP_STATUS.ACTIVE);
@@ -272,10 +272,10 @@ export function validateInvestmentInput(raw: Record<string, unknown>): Validatio
   const amountRaw = String(raw.amount ?? "").trim();
   const currency = String(raw.currency ?? "").trim() as Currency;
   if (!(CURRENCIES as readonly string[]).includes(currency)) {
-    errors.currency = "Currency must be AFN or USD.";
+    errors.currency = "Currency must be PKR or USD.";
   }
 
-  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "AFN");
+  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "PKR");
   if (amountMinor === null) {
     errors.amount = "Enter a valid positive amount.";
   } else if (amountMinor <= 0) {
@@ -407,10 +407,10 @@ export function validateLedgerEntryInput(raw: Record<string, unknown>): Validati
   const amountRaw = String(raw.amount ?? "").trim();
   const currency = String(raw.currency ?? "").trim() as Currency;
   if (!(CURRENCIES as readonly string[]).includes(currency)) {
-    errors.currency = "Currency must be AFN or USD.";
+    errors.currency = "Currency must be PKR or USD.";
   }
 
-  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "AFN");
+  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "PKR");
   if (amountMinor === null) {
     errors.amount = "Enter a valid positive amount.";
   } else if (amountMinor <= 0) {
@@ -524,10 +524,10 @@ export function validatePaymentReminderInput(raw: Record<string, unknown>): Vali
   const amountRaw = String(raw.amount ?? "").trim();
   const currency = String(raw.currency ?? "").trim() as Currency;
   if (!(CURRENCIES as readonly string[]).includes(currency)) {
-    errors.currency = "Currency must be AFN or USD.";
+    errors.currency = "Currency must be PKR or USD.";
   }
 
-  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "AFN");
+  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "PKR");
   if (amountMinor === null) {
     errors.amount = "Enter a valid positive amount.";
   } else if (amountMinor <= 0) {
@@ -590,10 +590,10 @@ export function validateTellerTransactionInput(
   const amountRaw = String(raw.amount ?? "").trim();
   const currency = String(raw.currency ?? "").trim() as Currency;
   if (!(CURRENCIES as readonly string[]).includes(currency)) {
-    errors.currency = "Currency must be AFN or USD.";
+    errors.currency = "Currency must be PKR or USD.";
   }
 
-  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "AFN");
+  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "PKR");
   if (amountMinor === null) {
     errors.amount = "Enter a valid positive amount.";
   } else if (amountMinor <= 0) {
@@ -735,10 +735,10 @@ export function validateSupplierLedgerEntryInput(
   const amountRaw = String(raw.amount ?? "").trim();
   const currency = String(raw.currency ?? "").trim() as Currency;
   if (!(CURRENCIES as readonly string[]).includes(currency)) {
-    errors.currency = "Currency must be AFN or USD.";
+    errors.currency = "Currency must be PKR or USD.";
   }
 
-  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "AFN");
+  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "PKR");
   if (amountMinor === null) {
     errors.amount = "Enter a valid positive amount.";
   } else if (amountMinor <= 0) {
@@ -846,10 +846,10 @@ export function validateClothInput(raw: Record<string, unknown>): ValidationResu
   const pricePerMeterRaw = String(raw.pricePerMeter ?? "").trim();
   const currency = String(raw.currency ?? "").trim() as Currency;
   if (!(CURRENCIES as readonly string[]).includes(currency)) {
-    errors.currency = "Currency must be AFN or USD.";
+    errors.currency = "Currency must be PKR or USD.";
   }
 
-  const pricePerMeterMinor = toMinorUnits(pricePerMeterRaw, isCurrencyValue(currency) ? currency : "AFN");
+  const pricePerMeterMinor = toMinorUnits(pricePerMeterRaw, isCurrencyValue(currency) ? currency : "PKR");
   if (pricePerMeterMinor === null) {
     errors.pricePerMeter = "Enter a valid price.";
   } else if (pricePerMeterMinor <= 0) {
@@ -957,10 +957,10 @@ export function validateInventoryTransactionInput(
   const pricePerUnitRaw = String(raw.pricePerUnit ?? raw.pricePerMeter ?? "").trim();
   const currency = String(raw.currency ?? "").trim() as Currency;
   if (!(CURRENCIES as readonly string[]).includes(currency)) {
-    errors.currency = "Currency must be AFN or USD.";
+    errors.currency = "Currency must be PKR or USD.";
   }
 
-  const pricePerUnitMinor = toMinorUnits(pricePerUnitRaw, isCurrencyValue(currency) ? currency : "AFN");
+  const pricePerUnitMinor = toMinorUnits(pricePerUnitRaw, isCurrencyValue(currency) ? currency : "PKR");
   if (pricePerUnitMinor === null) {
     errors.pricePerUnit = "Enter a valid price.";
   } else if (pricePerUnitMinor <= 0) {
@@ -1007,7 +1007,7 @@ export function validateInventoryTransactionInput(
 
   const amountPaidRaw = String(raw.amountPaid ?? "0").trim();
   const amountPaidMinor =
-    amountPaidRaw === "" ? 0 : toMinorUnits(amountPaidRaw, isCurrencyValue(currency) ? currency : "AFN");
+    amountPaidRaw === "" ? 0 : toMinorUnits(amountPaidRaw, isCurrencyValue(currency) ? currency : "PKR");
   if (amountPaidMinor === null) {
     errors.amountPaid = "Enter a valid paid amount, or leave it empty.";
   }
@@ -1084,10 +1084,10 @@ export function validateExpenseInput(raw: Record<string, unknown>): ValidationRe
   const amountRaw = String(raw.amount ?? "").trim();
   const currency = String(raw.currency ?? "").trim() as Currency;
   if (!(CURRENCIES as readonly string[]).includes(currency)) {
-    errors.currency = "Currency must be AFN or USD.";
+    errors.currency = "Currency must be PKR or USD.";
   }
 
-  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "AFN");
+  const amountMinor = toMinorUnits(amountRaw, isCurrencyValue(currency) ? currency : "PKR");
   if (amountMinor === null) {
     errors.amount = "Enter a valid positive amount.";
   } else if (amountMinor <= 0) {
@@ -1162,16 +1162,16 @@ export function validateEmployeeInput(raw: Record<string, unknown>): ValidationR
     errors.role = "Role must be at most 120 characters.";
   }
 
-  const salaryCurrency = (String(raw.salaryCurrency ?? "AFN").trim() || "AFN") as Currency;
+  const salaryCurrency = (String(raw.salaryCurrency ?? "PKR").trim() || "PKR") as Currency;
   if (!(CURRENCIES as readonly string[]).includes(salaryCurrency)) {
-    errors.salaryCurrency = "Salary currency must be AFN or USD.";
+    errors.salaryCurrency = "Salary currency must be PKR or USD.";
   }
 
   const salaryAmount = String(raw.salaryAmount ?? "").trim();
   if (salaryAmount !== "") {
     const salaryMinor = toMinorUnits(
       salaryAmount,
-      isCurrencyValue(salaryCurrency) ? salaryCurrency : "AFN",
+      isCurrencyValue(salaryCurrency) ? salaryCurrency : "PKR",
     );
     if (salaryMinor === null || salaryMinor < 0) {
       errors.salaryAmount = "Enter a valid salary.";
@@ -1199,7 +1199,7 @@ export function validateEmployeeInput(raw: Record<string, unknown>): ValidationR
       phone,
       role,
       salaryAmount,
-      salaryCurrency: isCurrencyValue(salaryCurrency) ? salaryCurrency : "AFN",
+      salaryCurrency: isCurrencyValue(salaryCurrency) ? salaryCurrency : "PKR",
       notes,
       status: status as EmployeeInput["status"],
     },

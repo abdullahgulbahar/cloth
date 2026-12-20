@@ -14,7 +14,7 @@ function todayISO(): string {
 
 /**
  * Form for recording a money entry with an explicit currency selector so
- * AFN and USD are always distinct records — never combined or converted.
+ * PKR and USD are always distinct records — never combined or converted.
  * Used for both partner investments and buyer/supplier ledger entries.
  *
  * Bill number is always available. "Received by" is shown only for payment
@@ -79,8 +79,8 @@ export function TransactionForm({
       </Field>
 
       <Field label={t("forms.common.currency")} error={fieldErrors.currency} hint={t("forms.common.currencySeparateHint")}>
-        <SelectInput name="currency" defaultValue="AFN">
-          <option value="AFN">AFN</option>
+        <SelectInput name="currency" defaultValue="PKR">
+          <option value="PKR">PKR</option>
           <option value="USD">USD</option>
         </SelectInput>
       </Field>

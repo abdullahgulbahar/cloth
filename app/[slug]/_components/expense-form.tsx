@@ -41,7 +41,7 @@ export function ExpenseForm({
   const [category, setCategory] = useState(values?.category ?? "shopRent");
   const [employeeId, setEmployeeId] = useState(values?.employeeId ?? "");
   const [amount, setAmount] = useState(values?.amount ?? "");
-  const [currency, setCurrency] = useState(values?.currency ?? "AFN");
+  const [currency, setCurrency] = useState(values?.currency ?? "PKR");
 
   return (
     <form action={formAction} className="grid gap-4 sm:grid-cols-2">
@@ -115,7 +115,7 @@ export function ExpenseForm({
           value={currency}
           onChange={(event) => setCurrency(event.target.value)}
         >
-          <option value="AFN">AFN</option>
+          <option value="PKR">PKR</option>
           <option value="USD">USD</option>
         </SelectInput>
       </Field>

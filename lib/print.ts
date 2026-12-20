@@ -6,7 +6,7 @@ export interface PrintPayload {
   partyCode: string;
   type: string;
   amountMinor: number;
-  currency: "AFN" | "USD";
+  currency: "PKR" | "USD";
   /** ISO date string (client formats it with the active locale). */
   date: string;
   billNo: string;

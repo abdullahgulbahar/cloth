@@ -54,7 +54,7 @@ export default async function PartnersPage({
         </Link>
       </div>
 
-      {/* Grand totals — AFN and USD are NEVER merged into one number. */}
+      {/* Grand totals — PKR and USD are NEVER merged into one number. */}
       <Card>
         <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-zinc-500">
           {t("partners.totals")}
@@ -62,10 +62,10 @@ export default async function PartnersPage({
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">
-              {t("partners.totalAFN")}
+              {t("partners.totalPKR")}
             </div>
             <div className="mt-1 text-lg font-semibold" dir="ltr">
-              {grandTotals.display.AFN.toLocaleString("en-US")} AFN
+              {grandTotals.display.PKR.toLocaleString("en-US")} PKR
             </div>
           </div>
           <div>
@@ -96,7 +96,7 @@ export default async function PartnersPage({
               <tr className="border-b border-zinc-200 text-xs uppercase tracking-wide text-zinc-500 dark:border-zinc-800">
                 <th className="px-4 py-3 text-start font-medium">{t("partners.fields.name")}</th>
                 <th className="px-4 py-3 text-start font-medium">{t("partners.fields.phone")}</th>
-                <th className="px-4 py-3 text-start font-medium">{t("partners.investedAFN")}</th>
+                <th className="px-4 py-3 text-start font-medium">{t("partners.investedPKR")}</th>
                 <th className="px-4 py-3 text-start font-medium">{t("partners.investedUSD")}</th>
                 <th className="px-4 py-3 text-start font-medium">{t("common.status")}</th>
               </tr>
@@ -121,7 +121,7 @@ export default async function PartnersPage({
                       {partner.phone || "—"}
                     </td>
                     <td className="px-4 py-3" dir="ltr">
-                      {(totals?.display.AFN ?? 0).toLocaleString("en-US")} AFN
+                      {(totals?.display.PKR ?? 0).toLocaleString("en-US")} PKR
                     </td>
                     <td className="px-4 py-3" dir="ltr">
                       {(totals?.display.USD ?? 0).toLocaleString("en-US", { minimumFractionDigits: 2 })} USD

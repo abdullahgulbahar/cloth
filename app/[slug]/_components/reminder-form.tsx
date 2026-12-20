@@ -84,8 +84,8 @@ export function ReminderForm({
       </Field>
 
       <Field label={t("forms.common.currency")} error={fieldErrors.currency}>
-        <SelectInput name="currency" defaultValue="AFN">
-          <option value="AFN">AFN</option>
+        <SelectInput name="currency" defaultValue="PKR">
+          <option value="PKR">PKR</option>
           <option value="USD">USD</option>
         </SelectInput>
       </Field>

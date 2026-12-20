@@ -66,9 +66,9 @@ export default async function ExpensesPage({
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <div className="text-xs uppercase tracking-wide text-zinc-500">{t("expenses.totalAFN")}</div>
+            <div className="text-xs uppercase tracking-wide text-zinc-500">{t("expenses.totalPKR")}</div>
             <div className="mt-1 text-lg font-semibold" dir="ltr">
-              {formatMinorAmount(totals.AFN, "AFN")}
+              {formatMinorAmount(totals.PKR, "PKR")}
             </div>
           </div>
           <div>
@@ -93,7 +93,7 @@ export default async function ExpensesPage({
             name: employee.name,
             salaryAmount:
               (employee.salaryAmountMinor ?? 0) > 0 ? String(employee.salaryAmountMinor / 100) : "",
-            salaryCurrency: employee.salaryCurrency ?? "AFN",
+            salaryCurrency: employee.salaryCurrency ?? "PKR",
           }))}
         />
       </Card>

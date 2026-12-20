@@ -86,9 +86,9 @@ npm run lint       # eslint
 
 ## Currency
 
-- Supported: **AFN**, **USD** (see `lib/constants.ts`)
+- Supported: **PKR**, **USD** (see `lib/constants.ts`)
 - Transactions store `amount` + `currency` together and always display the original currency
-- Reports can group AFN and USD separately — no implicit FX conversion
+- Reports can group PKR and USD separately — no implicit FX conversion
 
 ## Adding business modules later
 

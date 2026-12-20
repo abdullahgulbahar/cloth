@@ -61,7 +61,7 @@ export default async function EditExpensePage({
             name: employee.name,
             salaryAmount:
               (employee.salaryAmountMinor ?? 0) > 0 ? String(employee.salaryAmountMinor / 100) : "",
-            salaryCurrency: employee.salaryCurrency ?? "AFN",
+            salaryCurrency: employee.salaryCurrency ?? "PKR",
           }))}
           submitLabel={t("common.save")}
           onCancelHref={`/${slug}/expenses`}

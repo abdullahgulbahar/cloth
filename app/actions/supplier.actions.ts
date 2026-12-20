@@ -118,7 +118,7 @@ export async function createSupplierLedgerEntryAction(
         partyCode: supplier?.code ?? "",
         type: entry.type,
         amountMinor: entry.amountMinor,
-        currency: entry.currency as "AFN" | "USD",
+        currency: entry.currency as "PKR" | "USD",
         date: entry.occurredAt.toISOString(),
         billNo: entry.billNo ?? "",
         receivedBy: entry.receivedBy ?? "",

@@ -79,7 +79,7 @@ async function main() {
     adminEmail: email,
     adminPasswordHash: passwordHash,
     phone: "0700000000",
-    currency: "AFN",
+    currency: "PKR",
     status: "active",
   } as unknown as ShopDoc);
   const user = await User.create({
@@ -133,7 +133,7 @@ async function main() {
       adminEmail: `x-${stamp}@example.com`,
       adminPasswordHash: "y",
       phone: "1",
-      currency: "AFN",
+      currency: "PKR",
       status: "active",
     } as unknown as ShopDoc);
     throw new Error("duplicate slug allowed!");

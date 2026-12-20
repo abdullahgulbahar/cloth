@@ -86,29 +86,29 @@ export async function createTellerTransaction(
 // ---------------------------------------------------------------------------
 
 export interface TellerBalance {
-  AFN: number;
+  PKR: number;
   USD: number;
-  display: Record<"AFN" | "USD", number>;
+  display: Record<"PKR" | "USD", number>;
 }
 
 /** Current cash on hand across all transactions, per currency. */
 export async function getTellerBalance(tenantId: string): Promise<TellerBalance> {
   const transactions = await listTellerTransactions(tenantId);
 
-  const totals: Record<"AFN" | "USD", number> = { AFN: 0, USD: 0 };
+  const totals: Record<"PKR" | "USD", number> = { PKR: 0, USD: 0 };
   for (const tx of transactions) {
     if (tx.type === TELLER_TRANSACTION_TYPE.ADD) {
-      totals[tx.currency as "AFN" | "USD"] += tx.amountMinor;
+      totals[tx.currency as "PKR" | "USD"] += tx.amountMinor;
     } else {
-      totals[tx.currency as "AFN" | "USD"] -= tx.amountMinor;
+      totals[tx.currency as "PKR" | "USD"] -= tx.amountMinor;
     }
   }
 
   return {
-    AFN: totals.AFN,
+    PKR: totals.PKR,
     USD: totals.USD,
     display: {
-      AFN: totals.AFN / 100,
+      PKR: totals.PKR / 100,
       USD: totals.USD / 100,
     },
   };
@@ -128,7 +128,7 @@ export function toTellerLedgerEntries(
     description: tx.note || (tx.type === TELLER_TRANSACTION_TYPE.ADD ? "Cash added" : "Cash removed"),
     debitMinor: tx.type === TELLER_TRANSACTION_TYPE.ADD ? tx.amountMinor : 0,
     creditMinor: tx.type === TELLER_TRANSACTION_TYPE.REMOVE ? tx.amountMinor : 0,
-    currency: tx.currency as "AFN" | "USD",
+    currency: tx.currency as "PKR" | "USD",
     type: tx.type,
     source: "teller",
   }));

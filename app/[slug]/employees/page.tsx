@@ -93,7 +93,7 @@ export default async function EmployeesPage({
                   <td className="px-4 py-3 text-zinc-500">{employee.role || "—"}</td>
                   <td className="px-4 py-3" dir="ltr">
                     {(employee.salaryAmountMinor ?? 0) > 0
-                      ? formatMinorAmount(employee.salaryAmountMinor, employee.salaryCurrency ?? "AFN")
+                      ? formatMinorAmount(employee.salaryAmountMinor, employee.salaryCurrency ?? "PKR")
                       : "—"}
                   </td>
                   <td className="px-4 py-3">

@@ -78,7 +78,7 @@ export function toSupplierLedgerEntries(
     description: entry.note || (entry.type === SUPPLIER_LEDGER_ENTRY_TYPE.PURCHASE ? "Clothing taken" : "Payment made"),
     debitMinor: entry.type === SUPPLIER_LEDGER_ENTRY_TYPE.PAYMENT ? entry.amountMinor : 0,
     creditMinor: entry.type === SUPPLIER_LEDGER_ENTRY_TYPE.PURCHASE ? entry.amountMinor : 0,
-    currency: entry.currency as "AFN" | "USD",
+    currency: entry.currency as "PKR" | "USD",
     type: entry.type,
     source: entry.inventoryMovementId ? "purchase" : "manual",
     billNo: entry.billNo ?? "",
@@ -232,7 +232,7 @@ export async function createSupplierLedgerEntry(
     const shop = await ShopModel.findById(tenantId).select("allowAdvancePayments").lean();
     if (!shop?.allowAdvancePayments) {
       const totals = await getSupplierLedgerTotals(tenantId, String(supplier._id));
-      const payable = totals.payable[input.currency as "AFN" | "USD"];
+      const payable = totals.payable[input.currency as "PKR" | "USD"];
       if (amountMinor > payable) {
         throw new SupplierServiceError(
           "Payment exceeds outstanding payable.",
@@ -293,7 +293,7 @@ export async function updateSupplierLedgerEntry(
     const shop = await ShopModel.findById(tenantId).select("allowAdvancePayments").lean();
     if (!shop?.allowAdvancePayments) {
       const totals = await getSupplierLedgerTotals(tenantId, String(entry.supplierId));
-      let available = totals.payable[input.currency as "AFN" | "USD"];
+      let available = totals.payable[input.currency as "PKR" | "USD"];
       if (entry.currency === input.currency) {
         available -=
           entry.type === SUPPLIER_LEDGER_ENTRY_TYPE.PURCHASE ? entry.amountMinor : -entry.amountMinor;
@@ -380,30 +380,30 @@ export async function deleteSupplierLedgerEntry(
 // ---------------------------------------------------------------------------
 
 export interface SupplierTotals {
-  purchases: { AFN: number; USD: number; display: Record<"AFN" | "USD", number> };
-  payments: { AFN: number; USD: number; display: Record<"AFN" | "USD", number> };
+  purchases: { PKR: number; USD: number; display: Record<"PKR" | "USD", number> };
+  payments: { PKR: number; USD: number; display: Record<"PKR" | "USD", number> };
   /** purchases − payments, per currency (what the merchant still owes). */
-  payable: { AFN: number; USD: number; display: Record<"AFN" | "USD", number> };
+  payable: { PKR: number; USD: number; display: Record<"PKR" | "USD", number> };
 }
 
-function toTotals(entries: Array<{ currency: "AFN" | "USD"; amountMinor: number }>) {
-  const totals = { AFN: 0, USD: 0 };
+function toTotals(entries: Array<{ currency: "PKR" | "USD"; amountMinor: number }>) {
+  const totals = { PKR: 0, USD: 0 };
   for (const entry of entries) {
     totals[entry.currency] += entry.amountMinor;
   }
   return {
-    AFN: totals.AFN,
+    PKR: totals.PKR,
     USD: totals.USD,
     display: {
-      AFN: fromMinorUnits(totals.AFN, "AFN"),
+      PKR: fromMinorUnits(totals.PKR, "PKR"),
       USD: fromMinorUnits(totals.USD, "USD"),
     },
   };
 }
 
 function buildTotals(
-  purchases: Array<{ currency: "AFN" | "USD"; amountMinor: number }>,
-  payments: Array<{ currency: "AFN" | "USD"; amountMinor: number }>,
+  purchases: Array<{ currency: "PKR" | "USD"; amountMinor: number }>,
+  payments: Array<{ currency: "PKR" | "USD"; amountMinor: number }>,
 ): SupplierTotals {
   const purchasesTotals = toTotals(purchases);
   const paymentsTotals = toTotals(payments);
@@ -411,10 +411,10 @@ function buildTotals(
     purchases: purchasesTotals,
     payments: paymentsTotals,
     payable: {
-      AFN: purchasesTotals.AFN - paymentsTotals.AFN,
+      PKR: purchasesTotals.PKR - paymentsTotals.PKR,
       USD: purchasesTotals.USD - paymentsTotals.USD,
       display: {
-        AFN: fromMinorUnits(purchasesTotals.AFN - paymentsTotals.AFN, "AFN"),
+        PKR: fromMinorUnits(purchasesTotals.PKR - paymentsTotals.PKR, "PKR"),
         USD: fromMinorUnits(purchasesTotals.USD - paymentsTotals.USD, "USD"),
       },
     },
@@ -430,15 +430,15 @@ export async function getSupplierLedgerTotals(
   await connectToDatabase();
 
   const rows = await SupplierLedgerEntryModel.aggregate<{
-    _id: { type: string; currency: "AFN" | "USD" };
+    _id: { type: string; currency: "PKR" | "USD" };
     total: number;
   }>([
     { $match: { tenantId: toObjectId(tenantId), supplierId: toObjectId(supplierId) } },
     { $group: { _id: { type: "$type", currency: "$currency" }, total: { $sum: "$amountMinor" } } },
   ]);
 
-  const purchases: Array<{ currency: "AFN" | "USD"; amountMinor: number }> = [];
-  const payments: Array<{ currency: "AFN" | "USD"; amountMinor: number }> = [];
+  const purchases: Array<{ currency: "PKR" | "USD"; amountMinor: number }> = [];
+  const payments: Array<{ currency: "PKR" | "USD"; amountMinor: number }> = [];
   for (const row of rows) {
     const bucket = row._id.type === SUPPLIER_LEDGER_ENTRY_TYPE.PURCHASE ? purchases : payments;
     bucket.push({ currency: row._id.currency, amountMinor: row.total });
@@ -462,7 +462,7 @@ export async function getSuppliersWithLedgerTotals(tenantId: string): Promise<{
   const [suppliers, rows] = await Promise.all([
     listSuppliers(tenantId),
     SupplierLedgerEntryModel.aggregate<{
-      _id: { supplierId: mongoose.Types.ObjectId; type: string; currency: "AFN" | "USD" };
+      _id: { supplierId: mongoose.Types.ObjectId; type: string; currency: "PKR" | "USD" };
       total: number;
     }>([
       { $match: { tenantId: toObjectId(tenantId) } },
@@ -477,7 +477,7 @@ export async function getSuppliersWithLedgerTotals(tenantId: string): Promise<{
 
   const bySupplier = new Map<
     string,
-    { purchases: Array<{ currency: "AFN" | "USD"; amountMinor: number }>; payments: Array<{ currency: "AFN" | "USD"; amountMinor: number }> }
+    { purchases: Array<{ currency: "PKR" | "USD"; amountMinor: number }>; payments: Array<{ currency: "PKR" | "USD"; amountMinor: number }> }
   >();
   for (const row of rows) {
     const key = row._id.supplierId.toString();

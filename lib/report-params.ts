@@ -12,7 +12,7 @@ import { z } from "zod";
  *   buyerId         — filter buyer reports to one buyer
  *   supplierId      — filter supplier reports to one supplier
  *   clothId         — filter inventory report to one cloth
- *   currency        — AFN | USD
+ *   currency        — PKR | USD
  *   transactionType — goods|payment|purchase|add|remove
  *   bucket          — teller grouping: day | week | month
  */
@@ -48,7 +48,7 @@ export const reportParamsSchema = z
     buyerId: objectId.optional(),
     supplierId: objectId.optional(),
     clothId: objectId.optional(),
-    currency: z.enum(["AFN", "USD"]).optional(),
+    currency: z.enum(["PKR", "USD"]).optional(),
     transactionType: z.string().trim().max(40).optional(),
     bucket: z.enum(["day", "week", "month"]).optional(),
   })

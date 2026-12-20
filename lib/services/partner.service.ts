@@ -186,15 +186,15 @@ export async function deleteInvestment(
 
 export interface InvestmentTotals extends CurrencyTotals {
   /** Decimal amounts ready for display, keyed by currency. */
-  display: Record<"AFN" | "USD", number>;
+  display: Record<"PKR" | "USD", number>;
 }
 
-function toTotals(entries: Array<{ currency: "AFN" | "USD"; amountMinor: number }>): InvestmentTotals {
+function toTotals(entries: Array<{ currency: "PKR" | "USD"; amountMinor: number }>): InvestmentTotals {
   const totals = sumByCurrency(entries);
   return {
     ...totals,
     display: {
-      AFN: fromMinorUnits(totals.AFN, "AFN"),
+      PKR: fromMinorUnits(totals.PKR, "PKR"),
       USD: fromMinorUnits(totals.USD, "USD"),
     },
   };
@@ -207,14 +207,14 @@ export async function getPartnerInvestmentTotals(
   await connectToDatabase();
 
   const rows = await InvestmentModel.aggregate<{
-    _id: { partnerId: mongoose.Types.ObjectId; currency: "AFN" | "USD" };
+    _id: { partnerId: mongoose.Types.ObjectId; currency: "PKR" | "USD" };
     total: number;
   }>([
     { $match: { tenantId: new mongoose.Types.ObjectId(tenantId) } },
     { $group: { _id: { partnerId: "$partnerId", currency: "$currency" }, total: { $sum: "$amountMinor" } } },
   ]);
 
-  const byPartner = new Map<string, Array<{ currency: "AFN" | "USD"; amountMinor: number }>>();
+  const byPartner = new Map<string, Array<{ currency: "PKR" | "USD"; amountMinor: number }>>();
   for (const row of rows) {
     const key = row._id.partnerId.toString();
     const list = byPartner.get(key) ?? [];
@@ -234,7 +234,7 @@ export async function getInvestmentGrandTotals(tenantId: string): Promise<Invest
   await connectToDatabase();
 
   const rows = await InvestmentModel.aggregate<{
-    _id: "AFN" | "USD";
+    _id: "PKR" | "USD";
     total: number;
   }>([
     { $match: { tenantId: new mongoose.Types.ObjectId(tenantId) } },

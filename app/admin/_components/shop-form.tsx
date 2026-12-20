@@ -101,8 +101,8 @@ export function ShopForm({
 
       <label className="flex flex-col gap-1.5 text-sm">
         <span className="font-medium">{t("admin.fields.currency")}</span>
-        <select name="currency" defaultValue={values?.currency ?? "AFN"} className={inputClass}>
-          <option value="AFN">AFN</option>
+        <select name="currency" defaultValue={values?.currency ?? "PKR"} className={inputClass}>
+          <option value="PKR">PKR</option>
           <option value="USD">USD</option>
         </select>
         {fieldErrors.currency ? <span className="text-xs text-red-600">{fieldErrors.currency}</span> : null}

@@ -41,8 +41,8 @@ export default async function PartnerDetailPage({
   const investments = await listInvestments(String(shop._id), id);
 
   // Per-currency totals for this partner — derived from history, never stored.
-  const totalsAFN = investments
-    .filter((inv) => inv.currency === "AFN")
+  const totalsPKR = investments
+    .filter((inv) => inv.currency === "PKR")
     .reduce((sum, inv) => sum + inv.amountMinor, 0);
   const totalsUSD = investments
     .filter((inv) => inv.currency === "USD")
@@ -94,7 +94,7 @@ export default async function PartnerDetailPage({
           </h2>
           <div className="flex items-center gap-4">
             <div className="flex gap-4 text-sm print:hidden" dir="ltr">
-              <span className="font-medium">{formatMinorAmount(totalsAFN, "AFN")}</span>
+              <span className="font-medium">{formatMinorAmount(totalsPKR, "PKR")}</span>
               <span className="font-medium">{formatMinorAmount(totalsUSD, "USD")}</span>
             </div>
             <PrintButton targetId="partner-history" label={t("common.printPdf")} />
@@ -106,7 +106,7 @@ export default async function PartnerDetailPage({
             shopName={shop.name}
             title={`${partner.name} — ${t("partners.history")}`}
             meta={[
-              ["AFN", formatMinorAmount(totalsAFN, "AFN")],
+              ["PKR", formatMinorAmount(totalsPKR, "PKR")],
               ["USD", formatMinorAmount(totalsUSD, "USD")],
             ]}
             footer={`${t("common.printedAt")}: ${formatDate(new Date(), locale)}`}

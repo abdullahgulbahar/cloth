@@ -40,7 +40,7 @@ export function LedgerTable({
   const hasActions = Boolean(renderRowActions);
   const columnCount = hasActions ? 7 : 6;
 
-  const openingRows = (["AFN", "USD"] as const)
+  const openingRows = (["PKR", "USD"] as const)
     .filter((currency) => view.opening[currency] !== 0)
     .map((currency) => ({ currency, amount: view.opening[currency] }));
 
@@ -69,7 +69,7 @@ export function LedgerTable({
             {t("ledger.total")} {t(`ledger.labels.${kind}.debit`)}
           </div>
           <div className="mt-1 flex flex-col text-sm font-medium" dir="ltr">
-            <span>{formatMinorAmount(view.totalDebits.AFN, "AFN")}</span>
+            <span>{formatMinorAmount(view.totalDebits.PKR, "PKR")}</span>
             <span>{formatMinorAmount(view.totalDebits.USD, "USD")}</span>
           </div>
         </div>
@@ -78,7 +78,7 @@ export function LedgerTable({
             {t("ledger.total")} {t(`ledger.labels.${kind}.credit`)}
           </div>
           <div className="mt-1 flex flex-col text-sm font-medium" dir="ltr">
-            <span>{formatMinorAmount(view.totalCredits.AFN, "AFN")}</span>
+            <span>{formatMinorAmount(view.totalCredits.PKR, "PKR")}</span>
             <span>{formatMinorAmount(view.totalCredits.USD, "USD")}</span>
           </div>
         </div>
@@ -136,7 +136,7 @@ export function LedgerTable({
                     </span>
                   ))}
                 </td>
-                <td className="px-4 py-2 text-xs text-zinc-500">AFN / USD</td>
+                <td className="px-4 py-2 text-xs text-zinc-500">PKR / USD</td>
                 {hasActions ? <td className="print:hidden" /> : null}
               </tr>
             ) : null}
@@ -188,18 +188,18 @@ export function LedgerTable({
                   {t("ledger.totalsInView")}
                 </td>
                 <td className="px-4 py-3" dir="ltr">
-                  <span className="block">{formatMinorAmount(view.totalDebits.AFN, "AFN")}</span>
+                  <span className="block">{formatMinorAmount(view.totalDebits.PKR, "PKR")}</span>
                   <span className="block">{formatMinorAmount(view.totalDebits.USD, "USD")}</span>
                 </td>
                 <td className="px-4 py-3" dir="ltr">
-                  <span className="block">{formatMinorAmount(view.totalCredits.AFN, "AFN")}</span>
+                  <span className="block">{formatMinorAmount(view.totalCredits.PKR, "PKR")}</span>
                   <span className="block">{formatMinorAmount(view.totalCredits.USD, "USD")}</span>
                 </td>
                 <td className="px-4 py-3" dir="ltr">
-                  <span className="block">{formatMinorAmount(view.closing.AFN, "AFN")}</span>
+                  <span className="block">{formatMinorAmount(view.closing.PKR, "PKR")}</span>
                   <span className="block">{formatMinorAmount(view.closing.USD, "USD")}</span>
                 </td>
-                <td className="px-4 py-3 text-zinc-500">AFN / USD</td>
+                <td className="px-4 py-3 text-zinc-500">PKR / USD</td>
                 {hasActions ? <td className="print:hidden" /> : null}
               </tr>
             </tfoot>

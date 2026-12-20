@@ -97,10 +97,10 @@ export default async function BuyersPage({
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">
-              {t("buyers.outstandingAFN")}
+              {t("buyers.outstandingPKR")}
             </div>
             <div className="mt-1 text-lg font-semibold" dir="ltr">
-              {formatMinorAmount(overall.outstanding.AFN, "AFN")}
+              {formatMinorAmount(overall.outstanding.PKR, "PKR")}
             </div>
           </div>
           <div>
@@ -138,7 +138,7 @@ export default async function BuyersPage({
                   <th className="px-4 py-3 text-start font-medium">{t("buyers.fields.name")}</th>
                   <th className="px-4 py-3 text-start font-medium">{t("buyers.fields.shopName")}</th>
                   <th className="px-4 py-3 text-start font-medium">{t("buyers.fields.phone")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("buyers.outstandingAFN")}</th>
+                  <th className="px-4 py-3 text-start font-medium">{t("buyers.outstandingPKR")}</th>
                   <th className="px-4 py-3 text-start font-medium">{t("buyers.outstandingUSD")}</th>
                   <th className="px-4 py-3 text-start font-medium">{t("common.status")}</th>
                 </tr>
@@ -165,7 +165,7 @@ export default async function BuyersPage({
                       {buyer.phone || "—"}
                     </td>
                     <td className="px-4 py-3 font-medium" dir="ltr">
-                      {formatMinorAmount(totals.outstanding.AFN, "AFN")}
+                      {formatMinorAmount(totals.outstanding.PKR, "PKR")}
                     </td>
                     <td className="px-4 py-3 font-medium" dir="ltr">
                       {formatMinorAmount(totals.outstanding.USD, "USD")}

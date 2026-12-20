@@ -74,10 +74,10 @@ export default async function InventoryPage({
           </div>
           <div>
             <div className="text-xs uppercase tracking-wide text-zinc-500">
-              {t("inventory.valueAFN")}
+              {t("inventory.valuePKR")}
             </div>
             <div className="mt-1 text-lg font-semibold" dir="ltr">
-              {formatMinorAmount(summary.valueByCurrency.AFN, "AFN")}
+              {formatMinorAmount(summary.valueByCurrency.PKR, "PKR")}
             </div>
           </div>
           <div>

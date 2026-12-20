@@ -107,7 +107,7 @@ async function main() {
     adminEmail: EMAIL,
     adminPasswordHash: passwordHash,
     phone: "+93 700 000 000",
-    currency: "AFN",
+    currency: "PKR",
     status: "active",
     allowNegativeInventory: false,
   });
@@ -131,8 +131,8 @@ async function main() {
     createdBy: userId, updatedBy: userId,
   });
   await Investment.create({ tenantId, partnerId: partner._id, amountMinor: 20_000_00, currency: "USD", investedAt: daysAgo(20), note: "Initial investment", createdBy: userId });
-  await Investment.create({ tenantId, partnerId: partner._id, amountMinor: 5_000_000, currency: "AFN", investedAt: daysAgo(10), note: "Second investment", createdBy: userId });
-  console.log("A. Partner created: Haji Farid — USD 20,000 + AFN 5,000 invested");
+  await Investment.create({ tenantId, partnerId: partner._id, amountMinor: 5_000_000, currency: "PKR", investedAt: daysAgo(10), note: "Second investment", createdBy: userId });
+  console.log("A. Partner created: Haji Farid — USD 20,000 + PKR 5,000 invested");
 
   // --- Supplier + purchases (Scenario B/C) ---
   const supplier = await Supplier.create({
@@ -142,7 +142,7 @@ async function main() {
 
   const cloth = await Cloth.create({
     tenantId, name: "Linen", category: "Linen", description: "Premium linen",
-    pricePerMeterMinor: 10_000, currency: "AFN", supplierId: supplier._id, lowStockThresholdMm: 500_000,
+    pricePerMeterMinor: 10_000, currency: "PKR", supplierId: supplier._id, lowStockThresholdMm: 500_000,
     notes: "", createdBy: userId, updatedBy: userId,
   });
   const clothCotton = await Cloth.create({
@@ -151,22 +151,22 @@ async function main() {
     notes: "", createdBy: userId, updatedBy: userId,
   });
 
-  // Purchase 1: 2,000 m linen @100 AFN = 200,000 AFN, credit, paid 50,000 immediately
+  // Purchase 1: 2,000 m linen @100 PKR = 200,000 PKR, credit, paid 50,000 immediately
   const mv1 = await InventoryMovement.create({
     tenantId, clothId: cloth._id, direction: "in", quantityMm: 2_000_000,
-    pricePerMeterMinor: 10_000, totalValueMinor: 200_000_000, currency: "AFN",
+    pricePerMeterMinor: 10_000, totalValueMinor: 200_000_000, currency: "PKR",
     sourceType: "purchase", supplierId: supplier._id, occurredAt: daysAgo(18), note: "Container 1", createdBy: userId,
   });
-  await SupplierLedgerEntry.create({ tenantId, supplierId: supplier._id, type: "purchase", amountMinor: 200_000_000, currency: "AFN", occurredAt: daysAgo(18), note: "Container 1 — 2,000 m linen", inventoryMovementId: mv1._id, createdBy: userId });
-  await SupplierLedgerEntry.create({ tenantId, supplierId: supplier._id, type: "payment", amountMinor: 50_000_000, currency: "AFN", occurredAt: daysAgo(18), note: "Down payment container 1", inventoryMovementId: mv1._id, createdBy: userId });
+  await SupplierLedgerEntry.create({ tenantId, supplierId: supplier._id, type: "purchase", amountMinor: 200_000_000, currency: "PKR", occurredAt: daysAgo(18), note: "Container 1 — 2,000 m linen", inventoryMovementId: mv1._id, createdBy: userId });
+  await SupplierLedgerEntry.create({ tenantId, supplierId: supplier._id, type: "payment", amountMinor: 50_000_000, currency: "PKR", occurredAt: daysAgo(18), note: "Down payment container 1", inventoryMovementId: mv1._id, createdBy: userId });
 
   // Purchase 2: 1,000 m more linen, fully on credit
   const mv2 = await InventoryMovement.create({
     tenantId, clothId: cloth._id, direction: "in", quantityMm: 1_000_000,
-    pricePerMeterMinor: 10_000, totalValueMinor: 100_000_000, currency: "AFN",
+    pricePerMeterMinor: 10_000, totalValueMinor: 100_000_000, currency: "PKR",
     sourceType: "purchase", supplierId: supplier._id, occurredAt: daysAgo(8), note: "Container 2", createdBy: userId,
   });
-  await SupplierLedgerEntry.create({ tenantId, supplierId: supplier._id, type: "purchase", amountMinor: 100_000_000, currency: "AFN", occurredAt: daysAgo(8), note: "Container 2 — 1,000 m linen", inventoryMovementId: mv2._id, createdBy: userId });
+  await SupplierLedgerEntry.create({ tenantId, supplierId: supplier._id, type: "purchase", amountMinor: 100_000_000, currency: "PKR", occurredAt: daysAgo(8), note: "Container 2 — 1,000 m linen", inventoryMovementId: mv2._id, createdBy: userId });
 
   // Purchase 3: 2,000 m cotton @ $5 = $10,000 fully paid
   const mv3 = await InventoryMovement.create({
@@ -177,11 +177,11 @@ async function main() {
   await SupplierLedgerEntry.create({ tenantId, supplierId: supplier._id, type: "purchase", amountMinor: 10_000_00, currency: "USD", occurredAt: daysAgo(15), note: "Cotton shipment — 2,000 m", inventoryMovementId: mv3._id, createdBy: userId });
   await SupplierLedgerEntry.create({ tenantId, supplierId: supplier._id, type: "payment", amountMinor: 10_000_00, currency: "USD", occurredAt: daysAgo(15), note: "Paid cotton in full", inventoryMovementId: mv3._id, createdBy: userId });
 
-  // Scenario C: partial supplier payment later (40,000 AFN)
-  await SupplierLedgerEntry.create({ tenantId, supplierId: supplier._id, type: "payment", amountMinor: 40_000_000, currency: "AFN", occurredAt: daysAgo(5), note: "Partial payment", createdBy: userId });
+  // Scenario C: partial supplier payment later (40,000 PKR)
+  await SupplierLedgerEntry.create({ tenantId, supplierId: supplier._id, type: "payment", amountMinor: 40_000_000, currency: "PKR", occurredAt: daysAgo(5), note: "Partial payment", createdBy: userId });
 
-  // Supplier balance check: AFN (200,000 + 100,000) - (50,000 + 40,000) = 210,000 AFN
-  console.log("B/C. Supplier ABC Importer: 3,000 m linen + 2,000 m cotton received; AFN payable = 210,000; USD payable = 0");
+  // Supplier balance check: PKR (200,000 + 100,000) - (50,000 + 40,000) = 210,000 PKR
+  console.log("B/C. Supplier ABC Importer: 3,000 m linen + 2,000 m cotton received; PKR payable = 210,000; USD payable = 0");
 
   // --- Buyer + sales (Scenario D/E) ---
   const buyer = await Buyer.create({
@@ -198,33 +198,33 @@ async function main() {
   await LedgerEntry.create({ tenantId, buyerId: buyer._id, type: "goods", amountMinor: 5_000_00, currency: "USD", occurredAt: daysAgo(12), note: "Wholesale bundle 1 — 1,000 m cotton", inventoryMovementId: sm1._id, createdBy: userId });
   await LedgerEntry.create({ tenantId, buyerId: buyer._id, type: "payment", amountMinor: 1_000_00, currency: "USD", occurredAt: daysAgo(12), note: "Down payment", inventoryMovementId: sm1._id, createdBy: userId });
 
-  // Sale 2: 500 m linen @ 120 AFN = 60,000 AFN on credit
+  // Sale 2: 500 m linen @ 120 PKR = 60,000 PKR on credit
   const sm2 = await InventoryMovement.create({
     tenantId, clothId: cloth._id, direction: "out", quantityMm: 500_000,
-    pricePerMeterMinor: 12_000, totalValueMinor: 60_000_000, currency: "AFN",
+    pricePerMeterMinor: 12_000, totalValueMinor: 60_000_000, currency: "PKR",
     sourceType: "sale", buyerId: buyer._id, occurredAt: daysAgo(7), note: "Linen order", createdBy: userId,
   });
-  await LedgerEntry.create({ tenantId, buyerId: buyer._id, type: "goods", amountMinor: 60_000_000, currency: "AFN", occurredAt: daysAgo(7), note: "Linen order — 500 m", inventoryMovementId: sm2._id, createdBy: userId });
+  await LedgerEntry.create({ tenantId, buyerId: buyer._id, type: "goods", amountMinor: 60_000_000, currency: "PKR", occurredAt: daysAgo(7), note: "Linen order — 500 m", inventoryMovementId: sm2._id, createdBy: userId });
 
-  // Scenario E: two partial buyer payments (15,000 AFN then 10,000 AFN)
-  await LedgerEntry.create({ tenantId, buyerId: buyer._id, type: "payment", amountMinor: 15_000_000, currency: "AFN", occurredAt: daysAgo(4), note: "Weekly payment", createdBy: userId });
-  await LedgerEntry.create({ tenantId, buyerId: buyer._id, type: "payment", amountMinor: 10_000_000, currency: "AFN", occurredAt: daysAgo(1), note: "Weekly payment", createdBy: userId });
+  // Scenario E: two partial buyer payments (15,000 PKR then 10,000 PKR)
+  await LedgerEntry.create({ tenantId, buyerId: buyer._id, type: "payment", amountMinor: 15_000_000, currency: "PKR", occurredAt: daysAgo(4), note: "Weekly payment", createdBy: userId });
+  await LedgerEntry.create({ tenantId, buyerId: buyer._id, type: "payment", amountMinor: 10_000_000, currency: "PKR", occurredAt: daysAgo(1), note: "Weekly payment", createdBy: userId });
 
-  console.log("D/E. Buyer Ahmad: goods USD 5,000 + AFN 60,000; paid USD 1,000 + AFN 25,000; outstanding USD 4,000 / AFN 35,000");
+  console.log("D/E. Buyer Ahmad: goods USD 5,000 + PKR 60,000; paid USD 1,000 + PKR 25,000; outstanding USD 4,000 / PKR 35,000");
 
   // --- Reminder (informational) ---
   await Reminder.create({
     tenantId, buyerId: buyer._id, schedule: "weekly", weekday: 4, amountMinor: 15_000_000,
-    currency: "AFN", note: "Promised every Thursday", active: true,
+    currency: "PKR", note: "Promised every Thursday", active: true,
   });
 
   // --- Teller (Scenario F) ---
-  await Teller.create({ tenantId, type: "add", amountMinor: 300_000_000, currency: "AFN", occurredAt: daysAgo(20), note: "Opening cash", createdBy: userId });
-  await Teller.create({ tenantId, type: "add", amountMinor: 15_000_000, currency: "AFN", occurredAt: daysAgo(4), note: "Buyer weekly payment", createdBy: userId });
-  await Teller.create({ tenantId, type: "add", amountMinor: 10_000_000, currency: "AFN", occurredAt: daysAgo(1), note: "Buyer weekly payment", createdBy: userId });
+  await Teller.create({ tenantId, type: "add", amountMinor: 300_000_000, currency: "PKR", occurredAt: daysAgo(20), note: "Opening cash", createdBy: userId });
+  await Teller.create({ tenantId, type: "add", amountMinor: 15_000_000, currency: "PKR", occurredAt: daysAgo(4), note: "Buyer weekly payment", createdBy: userId });
+  await Teller.create({ tenantId, type: "add", amountMinor: 10_000_000, currency: "PKR", occurredAt: daysAgo(1), note: "Buyer weekly payment", createdBy: userId });
   await Teller.create({ tenantId, type: "add", amountMinor: 1_000_00, currency: "USD", occurredAt: daysAgo(12), note: "Buyer down payment", createdBy: userId });
-  await Teller.create({ tenantId, type: "remove", amountMinor: 20_000_000, currency: "AFN", occurredAt: daysAgo(3), note: "Shop expenses", createdBy: userId });
-  console.log("F. Teller: AFN (300,000 + 25,000 - 20,000) = 305,000 | USD 1,000");
+  await Teller.create({ tenantId, type: "remove", amountMinor: 20_000_000, currency: "PKR", occurredAt: daysAgo(3), note: "Shop expenses", createdBy: userId });
+  console.log("F. Teller: PKR (300,000 + 25,000 - 20,000) = 305,000 | USD 1,000");
 
   // Final inventory: linen 3,000 - 500 = 2,500 m; cotton 2,000 - 1,000 = 1,000 m
   console.log("Inventory: Linen 2,500 m | Cotton 1,000 m");

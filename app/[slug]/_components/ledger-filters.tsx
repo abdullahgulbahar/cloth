@@ -36,7 +36,7 @@ export function LedgerFilters({
   const inputClass =
     "w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900";
 
-  const currencies: Currency[] = ["AFN", "USD"];
+  const currencies: Currency[] = ["PKR", "USD"];
 
   return (
     <div className={`grid gap-3 sm:grid-cols-2 lg:grid-cols-5 ${pending ? "opacity-60" : ""}`}>
