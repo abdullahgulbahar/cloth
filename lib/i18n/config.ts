@@ -20,6 +20,7 @@ export const LOCALE_CONFIGS: Record<Locale, LocaleConfig> = {
     intlLocale: "fa-AF",
   },
   ps: { code: "ps", label: "پښتو", englishLabel: "Pashto", dir: "rtl", intlLocale: "ps-AF" },
+  ur: { code: "ur", label: "اردو", englishLabel: "Urdu", dir: "rtl", intlLocale: "ur-PK" },
 };
 
 export const LOCALE_LIST: LocaleConfig[] = Object.values(LOCALE_CONFIGS);

@@ -160,7 +160,7 @@ export const INVENTORY_SOURCE_TYPE = {
   ADJUSTMENT: "adjustment",
 } as const;
 
-export const LOCALES = ["en", "fa-AF", "ps"] as const;
+export const LOCALES = ["en", "fa-AF", "ps", "ur"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 

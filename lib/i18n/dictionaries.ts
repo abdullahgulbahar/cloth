@@ -2,6 +2,7 @@ import { DEFAULT_LOCALE, LOCALES, type Locale } from "../constants";
 import en from "./dictionaries/en.json";
 import faAF from "./dictionaries/fa-AF.json";
 import ps from "./dictionaries/ps.json";
+import ur from "./dictionaries/ur.json";
 
 export type Dictionary = typeof en;
 
@@ -9,6 +10,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
   en,
   "fa-AF": faAF as Dictionary,
   ps: ps as Dictionary,
+  ur: ur as Dictionary,
 };
 
 /**

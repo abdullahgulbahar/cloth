@@ -34,7 +34,7 @@ app/
   [slug]/                 Tenant space: dashboard, settings, per-shop login
   admin/                  Super admin: shops list, create, edit, reset credentials
   _components/            Reusable UI (forms, badges, language switcher)
-lib/i18n/                 Dictionaries (en, fa-AF, ps), RTL config, formatters
+lib/i18n/                 Dictionaries (en, fa-AF, ps, ur), RTL config, formatters
 ```
 
 ## Environment
@@ -77,7 +77,7 @@ npm run lint       # eslint
 
 ## Internationalization
 
-- **Languages:** English (`en`, LTR), Dari (`fa-AF`, RTL), Pashto (`ps`, RTL)
+- **Languages:** English (`en`, LTR), Dari (`fa-AF`, RTL), Pashto (`ps`, RTL), Urdu (`ur`, RTL)
 - Switch languages from the UI (header dropdown); stored in the `ws_locale` cookie
 - All UI text comes from `lib/i18n/dictionaries/*.json` — never hardcode strings
 - Add a language by adding a JSON dictionary + entry in `lib/i18n/config.ts` and `LOCALES` in `lib/constants.ts`
