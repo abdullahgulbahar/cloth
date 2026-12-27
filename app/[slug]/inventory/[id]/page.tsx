@@ -11,7 +11,13 @@ import {
 import { getSupplierById, listSuppliers } from "@/lib/services/supplier.service";
 import { listBuyers } from "@/lib/services/buyer.service";
 import { formatDate, formatMinorAmount } from "@/lib/i18n/format";
-import { formatQuantity, fromMillimetersForUnit, pricePerYardMinor } from "@/lib/measure";
+import {
+  formatQuantity,
+  fromMillimetersForUnit,
+  pricePerUnitMinor,
+  pricePerYardMinor,
+  valueMinorForQuantity,
+} from "@/lib/measure";
 import { getTranslator } from "@/lib/i18n/dictionaries";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { updateClothAction } from "@/app/actions/inventory.actions";
@@ -53,7 +59,12 @@ export default async function ClothDetailPage({
 
   const stock = await getStockByCloth(tenantId);
   const stockMm = stock.get(id) ?? 0;
-  const valueMinor = Math.round((stockMm / 1000) * cloth.pricePerMeterMinor);
+  const clothUnit = cloth.unit === "meter" ? "meter" : "yard";
+  const valueMinor = valueMinorForQuantity(
+    stockMm,
+    clothUnit,
+    pricePerUnitMinor(cloth.pricePerMeterMinor, clothUnit),
+  );
 
   // Resolve the optional preferred supplier for display.
   const preferredSupplier = cloth.supplierId

@@ -25,6 +25,25 @@ export function mmPerUnit(unit: ClothUnit): number {
   return unit === CLOTH_UNIT.YARD ? MM_PER_YARD : MM_PER_METER;
 }
 
+/**
+ * Price in minor units for `unit`, given the canonical per-meter price.
+ * For yards this recovers the exact per-yard price that was entered
+ * (rounding the per-meter price loses less than half a paisa, and the
+ * yard-to-meter ratio is below 1, so the round-trip is exact).
+ */
+export function pricePerUnitMinor(pricePerMeterMinor: number, unit: ClothUnit): number {
+  return unit === CLOTH_UNIT.YARD ? pricePerYardMinor(pricePerMeterMinor) : pricePerMeterMinor;
+}
+
+/** Exact value in minor units for a quantity (mm) at a per-`unit` price. */
+export function valueMinorForQuantity(
+  quantityMm: number,
+  unit: ClothUnit,
+  pricePerUnitMinor: number,
+): number {
+  return Math.round((quantityMm * pricePerUnitMinor) / mmPerUnit(unit));
+}
+
 /** Converts a user-entered value in `unit` to integer millimeters. */
 export function toMillimetersForUnit(value: string | number, unit: ClothUnit): number | null {
   const trimmed = String(value).trim().replace(/,/g, "");
